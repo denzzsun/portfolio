@@ -1,67 +1,73 @@
-import { Play, Volume2, VolumeX } from 'lucide-react'
+import { Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { videoSources, type Clip } from '@/lib/content'
+import type { Clip } from '@/lib/content'
 import { cn, media } from '@/lib/utils'
 import { Mark } from './window'
 
-const still = import.meta.env.VITE_PREVIEW === '1'
-
-/** A phone that plays its video, muted, while it is on screen. Tapping turns the sound on. */
+/** A phone with a short silent loop while it is on screen. Tapping plays the full video with sound. */
 export function Phone({ clip, caption = true, n = 0, className }: { clip: Clip; caption?: boolean; n?: number; className?: string }) {
-  const frame = useRef<HTMLButtonElement>(null)
-  const video = useRef<HTMLVideoElement>(null)
-  const [load, setLoad] = useState(false)
-  const [source, setSource] = useState(0)
-  const [playing, setPlaying] = useState(false)
-  const [sound, setSound] = useState(false)
-  const src = videoSources(clip.id)[source]
-  const usable = !still && !!src
+  const frame = useRef<HTMLDivElement>(null)
+  const loop = useRef<HTMLVideoElement>(null)
+  const full = useRef<HTMLVideoElement>(null)
+  const [near, setNear] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    if (still) return
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !calm) { setLoad(true); video.current?.play().catch(() => {}) }
-      if (!e.isIntersecting) video.current?.pause()
-    }, { threshold: 0.6 })
+      if (e.isIntersecting) { if (!calm) { setNear(true); loop.current?.play().catch(() => {}) } }
+      else { loop.current?.pause(); full.current?.pause() }
+    }, { threshold: 0.35 })
     io.observe(frame.current!)
-    // Only one phone has sound at a time
-    const hush = (e: Event) => { if ((e as CustomEvent).detail !== clip.id && video.current) { video.current.muted = true; setSound(false) } }
-    addEventListener('phone-sound', hush)
-    return () => { io.disconnect(); removeEventListener('phone-sound', hush) }
+    const other = (e: Event) => { if ((e as CustomEvent).detail !== clip.id) setOpen(false) } // one video with sound at a time
+    addEventListener('phone-open', other)
+    return () => { io.disconnect(); removeEventListener('phone-open', other) }
   }, [clip.id])
 
-  const tap = () => {
-    if (!usable) return
-    const v = video.current
-    if (!v) { setLoad(true); return }
-    if (v.paused) { void v.play().catch(() => {}); return }
-    v.muted = sound
-    if (!sound) { v.currentTime = 0; dispatchEvent(new CustomEvent('phone-sound', { detail: clip.id })) }
-    setSound(!sound)
-  }
-  const fit = cn('absolute inset-0 size-full object-cover', clip.sideways && '-rotate-90 scale-[1.97]')
+  const start = () => { setFailed(false); setOpen(true); dispatchEvent(new CustomEvent('phone-open', { detail: clip.id })) }
+  const fit = 'absolute inset-0 size-full object-cover'
   return (
     <figure className={cn('reveal m-0', className)} style={{ '--n': n } as CSSProperties}>
-      <button ref={frame} type="button" onClick={tap} disabled={!usable} aria-label={`${clip.name}: ${!playing ? 'play video' : sound ? 'turn sound off' : 'turn sound on'}`} className="phone group relative block w-full cursor-pointer disabled:cursor-default">
-        <span className="relative block aspect-[9/17.500] overflow-hidden rounded-[clamp(20px,2.700vw,34px)] bg-[#c9d3e2]">
+      <div ref={frame} className="phone relative">
+        <div className="phone-screen group relative aspect-[9/17.500] overflow-hidden rounded-[22px] bg-[#c9d3e2]">
           <img src={media(`v-${clip.id}.webp`)} alt="" width={507} height={904} loading="lazy" decoding="async" className={fit} />
-          {load && usable && (
-            <video ref={video} key={src} src={src} className={fit} autoPlay muted loop playsInline preload="none" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setSource(source + 1) }} />
+          {near && !open && <video ref={loop} src={media(`${clip.id}-loop.mp4`)} className={fit} autoPlay muted loop playsInline preload="none" />}
+          {open ? (
+            <>
+              <video ref={full} src={media(`${clip.id}.mp4`)} className="absolute inset-0 size-full bg-ink object-contain" autoPlay controls playsInline onEnded={() => setOpen(false)} onError={() => { setOpen(false); setFailed(true) }} />
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close video" className="absolute right-3 top-3 grid size-11 cursor-pointer place-items-center rounded-full bg-white hover:bg-marker"><X className="size-5" /></button>
+            </>
+          ) : (
+            <button type="button" onClick={start} aria-label={`Play ${clip.name} with sound`} className="absolute inset-0 cursor-pointer">
+              <span className="absolute bottom-2.5 right-2.5 grid size-9 place-items-center rounded-full bg-white text-ink transition-colors group-hover:bg-marker"><Volume2 className="size-4.5" /></span>
+            </button>
           )}
-          {usable && (
-            <span className={cn('absolute bottom-3 right-3 grid size-11 place-items-center rounded-full bg-white text-ink transition-colors group-hover:bg-marker', sound && 'bg-marker')}>
-              {!playing ? <Play className="ml-0.5 size-5 fill-ink" /> : sound ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}
-            </span>
-          )}
-        </span>
-      </button>
+          {failed && <p role="status" className="absolute inset-x-3 top-3 rounded-lg bg-white p-2.5 text-center text-[15px] leading-snug">This video couldn't load. Tap to try again.</p>}
+        </div>
+      </div>
       {caption && (
         <figcaption className="mt-4 text-center leading-tight">
-          <Mark className="text-[clamp(1.300rem,2.200vw,1.700rem)]">{clip.name}</Mark>
-          {clip.place && <span className="mt-1 block text-[17px]">[{clip.place}]</span>}
+          <Mark className="text-[1.300rem]">{clip.name}</Mark>
+          {clip.place && <span className="mt-1 block text-[16px]">[{clip.place}]</span>}
         </figcaption>
       )}
     </figure>
+  )
+}
+
+/** Four phones side by side; anything beyond that waits behind a button */
+export function Phones({ list, what }: { list: Clip[]; what: string }) {
+  const [all, setAll] = useState(false)
+  const extra = list.length - 4
+  return (
+    <div className="mt-12">
+      <div className="mx-auto grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
+        {(all ? list : list.slice(0, 4)).map((c, n) => <Phone key={c.id} clip={c} n={n % 4} />)}
+      </div>
+      {extra > 0 && (
+        <p className="mt-10 text-center"><button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="min-h-12 cursor-pointer rounded-full border-[1.500px] border-ink bg-white px-7 text-[17px] font-semibold transition-colors hover:bg-marker">{all ? 'Show fewer' : `Show ${extra} more ${what}`}</button></p>
+      )}
+    </div>
   )
 }

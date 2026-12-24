@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite --host --port 5173",
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview --host --port 9991",
-    "media": "node scripts/fetch-media.mjs"
+    "preview": "vite preview --host --port 9991"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.1",

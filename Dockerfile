@@ -1,23 +1,12 @@
-# 1. Full videos (skipped for any already in public/media)
-FROM node:22-slim AS deps
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates && rm -rf /var/lib/apt/lists/*
+# 1. Build
+FROM node:22-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-FROM deps AS media
-ARG MEDIA_OPTIONAL=
-COPY scripts/fetch-media.mjs scripts/
-COPY src/lib/media.json src/lib/
-COPY public public
-RUN MEDIA_OPTIONAL=$MEDIA_OPTIONAL npm run media
-
-# 2. Build
-FROM deps AS build
 COPY . .
-COPY --from=media /app/public public
 RUN npm run build && chmod -R a+rX dist
 
-# 3. Serve
+# 2. Serve
 FROM nginx:1.29-alpine
 COPY --chmod=644 nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html

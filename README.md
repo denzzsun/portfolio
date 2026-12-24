@@ -5,7 +5,7 @@
 2. In this folder, run `make restart` (kills anything on port 9991, rebuilds, and starts it).
 3. Open http://localhost:9991
 
-The videos live on the current Canva site: `make dev` streams them from there, and Docker saves its own copy when it builds. To keep them in this project for good, run `npm run media` once (needs ffmpeg), before the Canva site is ever taken down.
+The videos are in `public/media`: `name-loop.mp4` is the short silent loop that plays on the page, `name.mp4` is the full video that opens with sound, and `v-name.webp` is its cover.
 
 ## Change things
 - Words, videos, brands and services: `src/lib/content.ts`

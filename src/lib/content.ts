@@ -1,11 +1,5 @@
-import mediaMap from './media.json'
-
 export const EMAIL = 'denz.ssq@gmail.com'
-export type Clip = { id: string; name: string; place?: string; sideways?: boolean }
-
-const local = (id: string) => `./media/${id}.mp4`
-// Own copy first; until "npm run media" has saved one, the video streams from the Canva site.
-export const videoSources = (id: string) => [local(id), `${mediaMap.site}_assets/video/${(mediaMap.videos as Record<string, string>)[id]}.mp4`]
+export type Clip = { id: string; name: string; place?: string }
 
 export const clips = {
   kiehls: [1, 2, 3, 4].map((n): Clip => ({ id: `kiehls-${n}`, name: `Kiehl's video ${n}` })),
@@ -18,7 +12,7 @@ export const clips = {
     { id: 'savan-2', name: 'Savan Baths', place: 'lifestyle, singapore' },
   ] as Clip[],
   travel: [
-    { id: 'danang', name: 'Danang, Vietnam' }, { id: 'london', name: 'London, UK' }, { id: 'europe', name: 'Europe', sideways: true },
+    { id: 'danang', name: 'Danang, Vietnam' }, { id: 'london', name: 'London, UK' }, { id: 'europe', name: 'Europe' },
     { id: 'brussels', name: 'Brussels, Belgium' }, { id: 'tahoe', name: 'Lake Tahoe, USA' }, { id: 'krabi', name: 'Krabi, Thailand' },
   ] as Clip[],
   beauty: [
@@ -37,11 +31,13 @@ export const nav = [
 ]
 
 export const proof = [
-  { to: 'content', title: '3M+ organic views', text: 'No paid ads behind them' },
-  { to: 'work', title: '30+ global brands', text: 'Across different niches' },
-  { to: 'strategy', title: '200+ to 3.9k followers', text: 'For Kage Media, in 4 months' },
-  { to: 'kiehls', title: "1M+ views for Kiehl's", text: 'On top performing content' },
+  { to: 'content', count: [0, 3], after: 'M+ organic views', text: 'No paid ads behind them' },
+  { to: 'work', count: [0, 30], after: '+ global brands', text: 'Across different niches' },
+  { to: 'strategy', count: [0.2, 3.9], after: 'k followers', text: 'Up from 200+ in 4 months, for Kage Media' },
+  { to: 'kiehls', count: [0, 1], after: "M+ views for Kiehl's", text: 'On top performing content' },
 ]
+
+export const dock = ['finder', 'notes', 'chrome', 'calendar', 'messages', 'settings', 'facetime', 'capcut', 'claude', 'finalcut', 'resolve']
 
 export const services = [
   { icon: '💻', title: 'Social Media Strategy', to: 'strategy', items: ['Content Planning & Calendar', 'Moodboarding', 'Custom Content Pillars & 30-day Roadmap', 'Performance tracking and insights'] },
@@ -52,15 +48,14 @@ export const services = [
 export const tools = ['CapCut', 'Canva', 'Final Cut Pro X', 'Claude', 'Illustrator', 'DaVinci Resolve']
 export const skills = ['Instagram', 'TikTok', 'YouTube', 'Influencer marketing', 'Content creation', 'Creative strategy', 'Social media management', 'UGC creation']
 
-// The logo wall, laid out as on the original site: name, file, left, top, width, and the image's own size.
-// Left, top and width are in units of a 470 by 384 board.
-export const logos: [string, string, number, number, number, number, number][] = [
-  ["L'Oréal", 'loreal', 15, 9, 128, 268, 49], ['Lazada', 'lazada', 156, 2, 147, 270, 72], ['Shu Uemura', 'shu', 326, 9, 131, 247, 54],
-  ['Vaseline', 'vaseline', 43, 42, 100, 269, 182], ['Kundal', 'kundal', 168, 65, 111, 234, 42], ["Kiehl's", 'kiehls', 292, 50, 113, 270, 136],
-  ['Moody', 'moody', 9, 130, 106, 202, 58], ['V Medi Aesthetics', 'vmedi', 121, 114, 72, 214, 244], ['Charles & Keith', 'charles-keith', 207, 125, 168, 244, 17],
-  ['Panasonic', 'panasonic', 291, 158, 158, 270, 42], ['Emart', 'emart', 0, 180, 109, 270, 77], ['3CE Stylenanda', '3ce', 199, 152, 84, 186, 178],
-  ['Lululemon', 'lululemon', 388, 194, 69, 210, 210], ['Relax', 'relax', 298, 215, 79, 185, 65], ['Calpis', 'calpis', 18, 230, 112, 268, 219],
-  ['Farm Skin', 'farmskin', 141, 252, 131, 234, 24], ['Rimmel London', 'rimmel', 149, 280, 114, 262, 69], ['Niud', 'niud', 292, 254, 79, 270, 270],
-  ['VT Cosmetics', 'vt', 393, 275, 74, 270, 270], ['Saborino', 'saborino', 26, 332, 96, 255, 48], ['Nihon', 'nihon', 156, 317, 83, 269, 152],
-  ['The Ordinary', 'ordinary', 262, 343, 105, 244, 88],
+// Name, file, height on the page, and the image's own size
+export const logos: [string, string, number, number, number][] = [
+  ["L'Oréal", 'loreal', 36, 268, 49], ['Lazada', 'lazada', 50, 270, 72], ['Shu Uemura', 'shu', 40, 247, 54],
+  ['Vaseline', 'vaseline', 72, 269, 182], ['Kundal', 'kundal', 32, 234, 42], ["Kiehl's", 'kiehls', 66, 270, 136],
+  ['Moody', 'moody', 42, 202, 58], ['V Medi Aesthetics', 'vmedi', 92, 214, 244], ['Charles & Keith', 'charles-keith', 16, 244, 17],
+  ['Panasonic', 'panasonic', 28, 270, 42], ['Emart', 'emart', 46, 270, 77], ['3CE Stylenanda', '3ce', 82, 186, 178],
+  ['Lululemon', 'lululemon', 78, 210, 210], ['Relax', 'relax', 44, 185, 65], ['Calpis', 'calpis', 80, 268, 219],
+  ['Farm Skin', 'farmskin', 20, 234, 24], ['Rimmel London', 'rimmel', 46, 262, 69], ['Niud', 'niud', 74, 270, 270],
+  ['VT Cosmetics', 'vt', 80, 270, 270], ['Saborino', 'saborino', 36, 255, 48], ['Nihon', 'nihon', 74, 269, 152],
+  ['The Ordinary', 'ordinary', 54, 244, 88],
 ]
