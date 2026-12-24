@@ -28,8 +28,8 @@ export function Phone({ clip, caption = true, n = 0, className }: { clip: Clip; 
   const start = () => { setFailed(false); setOpen(true); dispatchEvent(new CustomEvent('phone-open', { detail: clip.id })) }
   const fit = 'absolute inset-0 size-full object-cover'
   return (
-    <figure className={cn('reveal relative m-0', open && 'z-20', className)} style={{ '--n': n } as CSSProperties}>
-      <div ref={frame} className={cn('phone relative origin-top transition-transform duration-300', open && 'sm:scale-150')}>
+    <figure className={cn('reveal m-0', className)} style={{ '--n': n } as CSSProperties}>
+      <div ref={frame} className="phone relative">
         <div className="phone-screen group relative aspect-[9/17.500] overflow-hidden rounded-[22px] bg-[#c9d3e2]">
           <img src={media(`v-${clip.id}.webp`)} alt="" width={507} height={904} loading="lazy" decoding="async" className={fit} />
           {near && !open && <video ref={loop} src={media(`${clip.id}-loop.mp4`)} className={fit} autoPlay muted loop playsInline preload="none" />}
@@ -47,8 +47,8 @@ export function Phone({ clip, caption = true, n = 0, className }: { clip: Clip; 
         </div>
       </div>
       {caption && (
-        <figcaption className="mt-3 text-center leading-tight">
-          <Mark className="text-[1.150rem]">{clip.name}</Mark>
+        <figcaption className="mt-4 text-center leading-tight">
+          <Mark className="text-[1.300rem]">{clip.name}</Mark>
           {clip.place && <span className="mt-1 block text-[16px]">[{clip.place}]</span>}
         </figcaption>
       )}
@@ -62,7 +62,7 @@ export function Phones({ list, what }: { list: Clip[]; what: string }) {
   const extra = list.length - 4
   return (
     <div className="mt-12">
-      <div className="mx-auto grid max-w-[270px] grid-cols-2 gap-x-7 gap-y-8 px-2 sm:max-w-[620px] sm:grid-cols-4 sm:gap-x-[5%]">
+      <div className="mx-auto grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
         {(all ? list : list.slice(0, 4)).map((c, n) => <Phone key={c.id} clip={c} n={n % 4} />)}
       </div>
       {extra > 0 && (
