@@ -95,7 +95,7 @@ function Hero() {
           </ul>
         </div>
       </div>
-      <ul aria-label="Results" className="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+      <ul aria-label="Results" className="mx-auto mt-16 grid max-w-[620px] gap-4 sm:grid-cols-2 lg:mt-14">
         {proof.map((p, n) => (
           <li key={p.to} className="reveal" style={order(n)}>
             <Jump to={p.to} className="pop block h-full rounded-2xl bg-white px-5 py-4 shadow-[0_14px_30px_-16px_#1f3c7099] hover:bg-marker">

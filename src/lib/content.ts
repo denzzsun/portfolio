@@ -33,8 +33,6 @@ export const nav = [
 export const proof = [
   { to: 'content', count: [0, 3], after: 'M+ organic views', text: 'No paid ads behind them' },
   { to: 'work', count: [0, 30], after: '+ global brands', text: 'Across different niches' },
-  { to: 'strategy', count: [0.2, 3.9], after: 'k followers', text: 'Up from 200+ in 4 months, for Kage Media' },
-  { to: 'kiehls', count: [0, 1], after: "M+ views for Kiehl's", text: 'On top performing content' },
 ]
 
 export const dock = ['finder', 'notes', 'chrome', 'calendar', 'messages', 'settings', 'facetime', 'capcut', 'claude', 'finalcut', 'resolve']
