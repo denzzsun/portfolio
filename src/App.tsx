@@ -127,8 +127,11 @@ function About() {
               <ul className="pixel self-center space-y-[3.600cqw] pr-2 text-[clamp(19px,4.700cqw,27px)] uppercase leading-tight">{tools.map((t) => <li key={t}>{t}</li>)}</ul>
               <ul className="pixel space-y-[3cqw] border-l-[3px] border-dashed border-[#ea4b50] pl-[4cqw] text-[clamp(19px,4.700cqw,27px)] uppercase leading-tight">{skills.map((t) => <li key={t}>{t}</li>)}</ul>
             </div>
-            <img src={media('sitting.webp')} alt="Denessa in sunglasses, sitting on the edge of the folder" width={916} height={1082} loading="lazy" className="pointer-events-none absolute -right-[3cqw] -top-[3.500cqw] w-[46cqw] md:-right-[13cqw]" />
-            <Cursor className="absolute right-[4cqw] top-[49cqw]" />
+            {/* The photo ends partway through the lower shoe, so the arrow is placed against the photo to hide that edge at every size */}
+            <div className="pointer-events-none absolute -right-[3cqw] -top-[3.500cqw] w-[46cqw] md:-right-[13cqw]">
+              <img src={media('sitting.webp')} alt="Denessa in sunglasses, sitting on the edge of the folder" width={916} height={1082} loading="lazy" className="w-full" />
+              <Cursor className="absolute left-[53.200%] top-[89.700%] w-[16%] animate-none!" />
+            </div>
           </div>
           <p className="mt-7 text-center"><Sel className="px-3 text-[clamp(1.900rem,3.300vw,2.600rem)] font-medium leading-tight tracking-[-.03em]">tools &amp; skills</Sel></p>
         </div>
