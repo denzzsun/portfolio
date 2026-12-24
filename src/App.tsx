@@ -246,7 +246,7 @@ function Content() {
       <div className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
         <Title sub="across niches.">Content Creation</Title>
         <Phones list={clips.content} what="brand videos" />
-        <Bubble side="right" className="mx-auto mt-16 lg:mr-[8%]">I create relatable, ready-to-post content for beauty, fashion, lifestyle and travel brands. Each video shows your product in real life, so customers can see how it looks, how it works and why they'd want it.</Bubble>
+        <Bubble side="right" className="mx-auto mt-12 lg:mr-[8%]">I create relatable, ready-to-post content for beauty, fashion, lifestyle and travel brands. Each video shows your product in real life, so customers can see how it looks, how it works and why they'd want it.</Bubble>
       </div>
     </section>
   )
@@ -258,7 +258,7 @@ function Travel() {
       <div className={cn(wrap, 'pb-16 pt-24')}>
         <Title sub="vlogs + trends." before="✈️">travel vlogs</Title>
         <Phones list={clips.travel} what="trips" />
-        <Bubble side="left" className="mt-16 lg:ml-[4%]">Traveling is one of the reasons that made me who I am today. It taught me a lot, and because of that I create Reels and vlogs to show new audiences and businesses what's possible around the world. ✈️</Bubble>
+        <Bubble side="left" className="mt-12 lg:ml-[4%]">Traveling is one of the reasons that made me who I am today. It taught me a lot, and because of that I create Reels and vlogs to show new audiences and businesses what's possible around the world. ✈️</Bubble>
       </div>
     </section>
   )
@@ -270,7 +270,7 @@ function Beauty() {
       <div className={cn(wrap, 'pb-16 pt-24')}>
         <Title sub="ugc + events" before="✨">beauty</Title>
         <Phones list={clips.beauty} what="beauty videos" />
-        <Bubble side="left" className="mt-16 lg:ml-[4%]">Beauty was how I started my career in content creation. It was something I felt confident about. Real textures, real application, real results: beauty content that helps customers buy with confidence.</Bubble>
+        <Bubble side="left" className="mt-12 lg:ml-[4%]">Beauty was how I started my career in content creation. It was something I felt confident about. Real textures, real application, real results: beauty content that helps customers buy with confidence.</Bubble>
       </div>
     </section>
   )
