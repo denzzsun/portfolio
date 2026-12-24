@@ -7,7 +7,7 @@ const buttonVariants = cva(
   'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[17px] font-semibold transition-[background-color,transform] duration-200 active:scale-[.97] [&_svg]:size-5',
   { variants: { variant: {
       default: 'bg-ink text-white hover:bg-[#2b3550]',
-      select: 'bg-folder text-ink hover:bg-marker',
+      select: 'bg-[#7dbdfa] text-ink hover:bg-marker',
       outline: 'border-[1.5px] border-ink bg-white/60 text-ink hover:bg-white',
     } }, defaultVariants: { variant: 'default' } },
 )

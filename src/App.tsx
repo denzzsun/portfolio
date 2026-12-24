@@ -1,19 +1,15 @@
-import { Check, Copy, Mail } from 'lucide-react'
+import { Check, ChevronLeft, CircleEllipsis, Copy, Mail, Share } from 'lucide-react'
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
-import { FolderIcon } from './components/folder-icon'
-import type { Open } from './components/finder'
-import { Marquee } from './components/magicui/marquee'
+import { Phone } from './components/phone'
 import { Sky } from './components/sky'
 import { Button } from './components/ui/button'
-import { Dots, Mark, Window } from './components/window'
-import { EMAIL, folders, logos, nav, proof, services, skills, tools } from './lib/content'
-import logoSizes from './lib/logo-sizes.json'
+import { Bubble, Cursor, Mark, Photo, Sel, Window } from './components/window'
+import { clips, EMAIL, logos, nav, proof, services, skills, tools } from './lib/content'
 import { cn, media } from './lib/utils'
 
-const loadFinder = () => import('./components/finder')
-const Finder = lazy(loadFinder)
 const Growth = lazy(() => import('./components/growth'))
 const i = (n: number) => ({ '--i': n }) as CSSProperties
+const order = (n: number) => ({ '--n': n }) as CSSProperties
 
 function goTo(id: string) {
   const el = document.getElementById(id)
@@ -41,13 +37,13 @@ function useCurrentSection() {
 function Menu() {
   const current = useCurrentSection()
   return (
-    <header className="fixed inset-x-0 bottom-0 z-40 px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] md:bottom-auto md:top-0 md:px-6 md:pt-4">
+    <header className="fixed inset-x-0 top-0 z-40 px-2 pt-2 md:px-6 md:pt-4">
       <nav aria-label="Main" className="mx-auto flex max-w-[1240px] items-center rounded-2xl bg-white p-1.5 shadow-[0_10px_30px_-10px_#1f3c7066] ring-1 ring-[#1f3c701f] md:pl-5">
         <Jump to="home" className="mr-auto hidden min-h-11 items-center text-[18px] font-semibold tracking-tight md:flex">Denessa Sun</Jump>
         {nav.map((n) => (
           <Jump key={n.id} to={n.id} aria-current={current === n.id ? 'true' : undefined}
             className="flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-xl px-1 text-[15px] font-medium transition-colors hover:bg-select aria-[current]:bg-marker md:flex-none md:px-5 md:text-[17px]">
-            <span className="md:hidden">{n.short ?? n.label}</span><span className="hidden md:inline">{n.label}</span>
+            <span className="sm:hidden">{n.short ?? n.label}</span><span className="hidden sm:inline">{n.label}</span>
           </Jump>
         ))}
       </nav>
@@ -55,80 +51,100 @@ function Menu() {
   )
 }
 
+const wrap = 'mx-auto max-w-[1240px] px-4 md:px-6'
+const letters = (word: string, from: number) => [...word].map((c, n) => <span key={n} className="boot-letter" style={i(n + from)}>{c}</span>)
+
 function Hero() {
-  const files = [['cafe', 'social media.jpg', 'brands'], ['beauty', 'beauty.jpg', 'beauty'], ['sea', 'travel.jpg', 'travel']] as const
+  const files = [
+    ['cafe', 'social media.jpg', 'strategy', 1909, 2576, 'left-[2%] top-0 w-[44%]', 'object-[60%_78%]'],
+    ['beauty', 'beauty.jpg', 'beauty', 1932, 2576, 'left-[56%] top-[27%] w-[40%]', 'object-[50%_35%]'],
+    ['travel', 'travel.jpg', 'travel', 1717, 2576, 'left-[12%] top-[56%] w-[45%]', 'object-[70%_60%]'],
+  ] as const
+  const Proof = ({ from }: { from: number }) => (
+    <ul className="grid content-center gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-7">
+      {proof.slice(from, from + 2).map((p, n) => (
+        <li key={p.title} className={cn('reveal', n === from / 2 && 'lg:translate-x-3')} style={order(n * 2)}>
+          <Jump to={p.to} className="pop block rounded-2xl bg-white px-6 py-5 shadow-[0_14px_30px_-16px_#1f3c7099] hover:bg-marker">
+            <strong className="block text-[24px] font-semibold leading-tight tracking-[-.02em]">{p.title}</strong>
+            <span className="mt-1 block text-[17px] leading-snug">{p.text}</span>
+          </Jump>
+        </li>
+      ))}
+    </ul>
+  )
   return (
-    <section id="home" data-nav="home" data-sky tabIndex={-1} className="mx-auto max-w-[1240px] px-4 pb-14 pt-8 md:px-6 md:pb-16 md:pt-28">
-      <div className="grid items-center gap-8 md:grid-cols-[1.12fr_.88fr] md:gap-10">
-        <div>
-          <h1 aria-label="Denessa Sun" className="relative w-fit text-[clamp(5.4rem,30vw,10rem)] leading-[.8] md:text-[clamp(7rem,14.500vw,12.500rem)]">
-            <span aria-hidden className="mark boot-mark block font-serif leading-[.95]">{[...'denessa'].map((c, n) => <span key={n} className="boot-letter" style={i(n)}>{c}</span>)}</span>
-            <span aria-hidden className="block pr-1 text-right text-[.72em] leading-[.72] tracking-[-.06em]">{[...'sun'].map((c, n) => <span key={n} className="boot-letter" style={i(n + 8)}>{c}</span>)}<span className="boot-caret ml-1 inline-block h-[.7em] w-[.05em] bg-bubble" /></span>
+    <section id="home" data-nav="home" data-sky tabIndex={-1} className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
+      <div className="grid gap-10 sm:grid-cols-[1.080fr_1fr] sm:gap-7">
+        <div className="sm:pt-[5vw] xl:pt-16">
+          <h1 aria-label="Denessa Sun" className="relative w-fit text-[clamp(5.200rem,28vw,9rem)] sm:text-[clamp(5rem,14.200vw,11.900rem)]">
+            <span aria-hidden className="mark boot-mark block font-serif leading-[.92]">{letters('denessa', 0)}</span>
+            <span aria-hidden className="relative -mr-[.12em] -mt-[.3em] block text-right text-[.8em] leading-[.9] tracking-[-.06em] sm:-mr-[.16em]">{letters('sun', 8)}<span className="boot-caret absolute -right-[.12em] top-[.12em] h-[.72em] w-[.05em] bg-bubble" /></span>
           </h1>
-          <p className="mt-9 max-w-[24ch] text-[clamp(1.55rem,2.700vw,2.150rem)] font-medium leading-[1.2] tracking-[-.02em] md:mt-12">Your social media strategist and content creator.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <p className="mt-8 w-fit text-[clamp(1.300rem,2.500vw,2rem)] font-medium leading-[1.500] tracking-[-.03em] sm:pl-[8%]">
+            your<Sel className="boot-sel" style={i(0)}>social media strategist</Sel>
+            <span className="mt-1.5 block text-right">&amp;<Sel className="boot-sel" style={i(1)}>content creator</Sel></span>
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3 sm:pl-[8%]">
             <Button asChild><Jump to="contact"><Mail /> Email me about a project</Jump></Button>
             <Button asChild variant="outline"><Jump to="work">See my work</Jump></Button>
           </div>
         </div>
-        <div className="relative md:pl-10">
-          <Window title="denessa.png" className="boot-window">
-            <img src={media('hero.webp')} alt="Denessa in a cosy rustic café, holding a burgundy woven bag" width={1033} height={1599} fetchPriority="high" className="aspect-[4/4.300] w-full object-cover object-[50%_46%]" />
+        <div className="boot-window relative">
+          <Window title="denessa.png" dots={false}>
+            <Photo eager name="hero" alt="Denessa in a cosy rustic café, holding a burgundy woven bag" w={1665} h={2576} sizes="(min-width: 1240px) 520px, (min-width: 640px) 43vw, 92vw" className="aspect-[412/457] w-full object-cover object-[50%_62%]" />
           </Window>
-          <ul className="mt-5 flex justify-between gap-3 md:absolute md:-left-10 md:bottom-7 md:mt-0 md:flex-col md:gap-3">
-            {files.map(([img, name, folder], n) => (
-              <li key={img} className="boot-pop flex-1" style={i(n)}>
-                <button type="button" onPointerEnter={loadFinder} onClick={() => dispatchEvent(new CustomEvent('open-folder', { detail: { folder } }))} className="group block w-full cursor-pointer text-center md:w-[104px]">
-                  <span className="block rounded-lg bg-white p-1.5 shadow-[0_10px_22px_-8px_#1f3c7080] transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"><img src={media(`${img}.webp`)} alt="" width={200} height={200} className="aspect-square w-full rounded object-cover" /></span>
-                  <span className="mt-1.5 inline-block whitespace-nowrap rounded bg-white px-1.5 text-[14px] font-medium leading-[1.500]">{name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <Cursor className="absolute -bottom-6 right-1 w-11" />
         </div>
       </div>
-      <ul aria-label="Results" className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-        {proof.map((p, n) => (
-          <li key={p.app} className="boot-note" style={i(n)}>
-            <Jump to={p.to} className="block h-full rounded-2xl bg-white px-5 py-4 shadow-[0_14px_30px_-16px_#1f3c7099] ring-1 ring-[#1f3c7014] transition-colors hover:bg-marker">
-              <strong className="block text-[22px] font-semibold leading-tight tracking-[-.02em]">{p.title}</strong>
-              <span className="mt-1 block text-[17px] leading-snug">{p.text}</span>
-            </Jump>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-16 grid items-center gap-10 lg:mt-10 lg:grid-cols-[1fr_1.500fr_1fr]">
+        <Proof from={0} />
+        <ul className="relative mx-auto aspect-[1/1.500] w-full max-w-[470px]">
+          {files.map(([img, name, to, w, h, spot, crop], n) => (
+            <li key={img} className={cn('reveal absolute', spot)} style={order(n)}>
+              <Jump to={to} className="pop block text-center">
+                <span className="block bg-[#dcdcde] p-[7%] shadow-[0_18px_30px_-14px_#1f3c7080]"><Photo name={img} alt="" w={w} h={h} sizes="220px" className={cn('aspect-[3/4] w-full object-cover', crop)} /></span>
+                <span className="mt-2 block text-[18px] font-medium">{name}</span>
+              </Jump>
+            </li>
+          ))}
+        </ul>
+        <Proof from={2} />
+      </div>
     </section>
   )
 }
 
 function About() {
+  const facts: [string, ReactNode][] = [
+    ['#ea4b50', <><Sel>6 years</Sel>of experience in content creation, social media management &amp; strategy &amp; influencer marketing.</>],
+    ['#fce76a', <>Trusted by<Sel>30+ Global brands</Sel>across different niches.</>],
+    ['#97cc3c', <>Delivered<Sel>3M+ views organically.</Sel></>],
+  ]
   return (
-    <section id="about" data-nav="about" tabIndex={-1} className="bg-white">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-14 px-4 py-20 md:grid-cols-2 md:gap-16 md:px-6 md:py-28">
-        <div className="relative order-2 pt-[calc(var(--w)*.57)] [--w:min(74vw,350px)] md:order-1 md:[--w:min(36vw,390px)]">
-          <div className="absolute left-0 top-[calc(var(--w)*.57-34px)] h-20 w-[34%] rounded-t-[22px] bg-[#3f8fcd]" />
-          {/* 73% down the photo is where she sits, so that line rests on the folder's edge */}
-          <img src={media('sitting.webp')} alt="Denessa in sunglasses, sitting on the folder" width={533} height={800} loading="lazy" className="pointer-events-none absolute right-0 top-[calc(var(--w)*-.515)] z-10 h-auto w-(--w) max-w-none" />
-          <div className="relative rounded-[26px] rounded-tl-none bg-folder p-6 md:p-9">
-            <div className="h-[calc(var(--w)*.43)]" />
-            <div className="grid gap-x-8 gap-y-7 sm:grid-cols-[1fr_1.350fr]">
-              {[['Tools', tools], ['Skills', skills]].map(([t, list]) => (
-                <div key={t as string}>
-                  <h3 className="text-[24px] font-semibold tracking-[-.02em]">{t}</h3>
-                  <ul className="mt-2.5 space-y-1 text-[18px] leading-snug">{(list as string[]).map((x) => <li key={x}>{x}</li>)}</ul>
-                </div>
-              ))}
+    <section id="about" data-nav="about" tabIndex={-1} className="overflow-x-clip bg-white">
+      <div className={cn(wrap, 'grid items-start gap-16 pb-20 pt-24 md:grid-cols-[1.050fr_1fr] md:gap-[7%] md:pb-28 md:pt-36')}>
+        <div className="@container relative order-2 md:order-1">
+          <div className="relative pt-[26cqw]">
+            <svg aria-hidden viewBox="0 0 522 130" className="absolute inset-x-0 top-[18.500cqw] w-full"><defs><linearGradient id="back" x2="0" y2="1"><stop stopColor="#5fabe0" /><stop offset="1" stopColor="#3f8bcb" /></linearGradient></defs><path d="M0 130V36A36 36 0 0 1 36 0H146C178 0 190 39 226 39H488A34 34 0 0 1 522 73V130Z" fill="url(#back)" /></svg>
+            <div className="relative mt-[7cqw] grid grid-cols-[.72fr_1fr] rounded-[clamp(28px,8cqw,46px)] bg-linear-to-b from-[#78c6f1] to-[#5cabdd] px-[6cqw] pb-[7cqw] pt-[8cqw]">
+              <ul className="pixel self-center space-y-[3.600cqw] pr-2 text-[clamp(19px,4.700cqw,27px)] uppercase leading-tight">{tools.map((t) => <li key={t}>{t}</li>)}</ul>
+              <ul className="pixel space-y-[3cqw] border-l-[3px] border-dashed border-[#ea4b50] pl-[4cqw] text-[clamp(19px,4.700cqw,27px)] uppercase leading-tight">{skills.map((t) => <li key={t}>{t}</li>)}</ul>
             </div>
+            <img src={media('sitting.webp')} alt="Denessa in sunglasses, sitting on the edge of the folder" width={916} height={1082} loading="lazy" className="pointer-events-none absolute -right-[3cqw] -top-[3.500cqw] w-[46cqw] md:-right-[13cqw]" />
+            <Cursor className="absolute right-[4cqw] top-[49cqw]" />
           </div>
+          <p className="mt-7 text-center"><Sel className="px-3 text-[clamp(1.900rem,3.300vw,2.600rem)] font-medium leading-tight tracking-[-.03em]">tools &amp; skills</Sel></p>
         </div>
-        <div className="order-1 md:order-2">
-          <h2 className="h2">what you need to <Mark>know</Mark></h2>
-          <div className="mt-8 max-w-[34em] space-y-5 text-[20px] leading-relaxed">
-            <p>Hi, I'm Denessa! I'm a KL-based travel, lifestyle, beauty and fashion creator with a background in social media and creative strategy.</p>
+        <div className="order-1 md:order-2 md:pt-6">
+          <h2 className="text-[clamp(2.300rem,3.900vw,3.200rem)]">what you need to <Mark className="text-[1.120em]">know</Mark></h2>
+          <div className="mt-6 max-w-[34em] space-y-6 text-[clamp(1.150rem,1.700vw,1.350rem)] leading-[1.450] tracking-[-.01em]">
+            <p>Hi, I'm Denessa! I'm a KL-based travel, lifestyle, beauty and fashion creator with a background in social media/creative strategy.</p>
             <p>I make content that looks beautiful and gives people a reason to stop scrolling.</p>
-            <p>I have <strong className="bg-select px-1 font-semibold">6 years of experience</strong> in content creation, social media management, strategy and influencer marketing.</p>
           </div>
-          <p className="mt-8 text-[clamp(1.9rem,3.200vw,2.600rem)] leading-tight"><Mark>Let's create something you'll love!</Mark></p>
+          <p className="mt-7 text-[clamp(1.900rem,3.400vw,2.700rem)] leading-tight"><Mark>Let's create something you'll love!</Mark></p>
+          <ul className="pixel mt-8 space-y-6 text-[24px] leading-[1.400]">
+            {facts.map(([color, text]) => <li key={color} className="flex items-start gap-3"><i aria-hidden className="mt-0.5 size-7 shrink-0 rounded-full" style={{ background: color }} /><span>{text}</span></li>)}
+          </ul>
         </div>
       </div>
     </section>
@@ -137,86 +153,175 @@ function About() {
 
 function Services({ onTopic }: { onTopic: (t: string) => void }) {
   return (
-    <section id="services" data-nav="services" tabIndex={-1} className="bg-linear-to-b from-white to-[#a9caf3]">
-      <div className="mx-auto max-w-[1240px] px-4 pb-24 pt-10 md:px-6 md:pb-32">
-        <h2 className="h2"><Mark>services</Mark> I provide</h2>
-        <Window title="services" className="mt-10">
-          <div className="grid divide-y divide-[#d8dce6] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-            {services.map((s) => (
-              <div key={s.title} className="flex flex-col p-6 md:p-8">
-                <span aria-hidden className="text-[44px] leading-none">{s.icon}</span>
-                <h3 className="mt-4 text-[27px] font-semibold tracking-[-.025em]">{s.title}</h3>
-                <ul className="mb-8 mt-4 list-disc space-y-2 pl-5 leading-snug marker:text-bubble">{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
-                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <Button asChild variant="select"><Jump to={s.to} onGo={() => s.to === 'contact' && onTopic(s.title)}>Select<span className="sr-only"> {s.title}</span></Jump></Button>
-                  <span className="text-[16px] text-soft">{s.hint}</span>
-                </div>
-              </div>
+    <section id="services" data-nav="services" tabIndex={-1} className="overflow-x-clip bg-linear-to-b from-white from-40% to-[#9dbfec]">
+      <div className={cn(wrap, 'pt-24 md:pt-28')}>
+        <h2 className="h2 md:pl-[20%]"><Mark>services</Mark> i provide.</h2>
+        <div className="relative mt-10 grid gap-x-6 gap-y-10 md:mt-12 lg:grid-cols-[1fr_190px]">
+          <ul className="grid gap-7 md:grid-cols-3 lg:gap-9">
+            {services.map((s, n) => (
+              <li key={s.title} className="reveal" style={order(n)}>
+                <Window className="flex h-full flex-col rounded-[26px]">
+                  <div className="flex flex-1 flex-col items-center px-5 pb-8 pt-6 lg:px-6">
+                    <span aria-hidden className="text-[52px] leading-none">{s.icon}</span>
+                    <h3 className="mt-4"><Sel className="pixel px-2 text-[clamp(1.250rem,1.950vw,1.600rem)] uppercase leading-[1.450] max-md:text-[1.700rem]">{s.title}</Sel></h3>
+                    <ul className="mb-7 mt-6 list-disc space-y-3.5 self-stretch pl-6 text-[18px] leading-snug">{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
+                    <Button asChild variant="select" className="mt-auto min-h-13 px-10"><Jump to={s.to} onGo={() => s.to === 'contact' && onTopic(s.title)}>Select<span className="sr-only"> {s.title}</span></Jump></Button>
+                  </div>
+                </Window>
+              </li>
             ))}
+          </ul>
+          <div className="flex items-end gap-3 pb-9 lg:col-start-1 lg:pb-12">
+            <div className="reveal flex-1 rounded-[24px] bg-[#7f97b8]/75 px-[3%] py-3.5 shadow-[0_16px_30px_-14px_#1f3c7066]"><img src={media('dock.webp')} alt="" width={1211} height={106} loading="lazy" className="w-full" /></div>
+            <span className="w-[26%] md:w-[14%] lg:hidden" />
           </div>
-        </Window>
+          <img src={media('mirror.webp')} alt="Denessa taking a mirror photo behind her laptop" width={539} height={809} loading="lazy" className="pointer-events-none absolute bottom-0 right-0 w-[25%] md:w-[13%] lg:-right-3 lg:w-[232px]" />
+          <Cursor className="absolute bottom-[118px] right-[196px] hidden lg:block" />
+        </div>
       </div>
     </section>
   )
 }
 
 function Brands() {
-  const row = (list: typeof logos) => list.map(([name, file, h]) => {
-    const [w, ih] = (logoSizes as unknown as Record<string, [number, number]>)[file]
-    return <img key={file} src={media(`l-${file}.webp`)} alt={name} width={Math.round((h * w) / ih)} height={h} loading="lazy" decoding="async" className="shrink-0" style={{ height: h, width: Math.round((h * w) / ih) }} />
-  })
   return (
-    <section id="brands" data-nav="services" tabIndex={-1} className="bg-white py-20 md:py-24">
-      <h2 className="h2 mx-auto max-w-[1240px] px-4 md:px-6">brands I've <Mark>worked</Mark> with</h2>
-      <div className="mt-12 space-y-10"><Marquee>{row(logos.slice(0, 11))}</Marquee><Marquee reverse>{row(logos.slice(11))}</Marquee></div>
+    <section id="work" data-nav="work" data-sky tabIndex={-1} className={cn(wrap, 'pb-24 pt-24 md:pt-32')}>
+      <div className="mx-auto max-w-[860px]">
+        <h2 className="h2 leading-[.98]">brands i've<br /><Mark>worked</Mark> with</h2>
+        <ul className="relative mt-12 aspect-[470/384]">
+          {logos.map(([name, file, x, y, w, iw, ih], n) => (
+            <li key={file} className="stick absolute" style={{ left: `${x / 4.7}%`, top: `${y / 3.84}%`, width: `${w / 4.7}%`, '--n': y / 384 + (n % 3) * 0.08 } as CSSProperties}>
+              <img src={media(`l-${file}.webp`)} alt={name} width={iw} height={ih} loading="lazy" decoding="async" className="pop h-auto w-full" />
+            </li>
+          ))}
+        </ul>
+        <div className="mt-20 flex items-end gap-5 sm:gap-8">
+          <div className="reveal min-w-0 flex-1">
+            <Window title="denessa.png" dots={false}><Photo name="alps" alt="Denessa in a white dress in a green mountain valley, with the words: felt like a fairytale" w={1717} h={2576} sizes="(min-width: 900px) 680px, 72vw" className="aspect-[375/415] w-full object-cover object-[50%_70%]" /></Window>
+          </div>
+          <ul className="w-[20%] max-w-[130px] space-y-7 self-start">
+            {[['slay', 'beauty'], ['serve', 'fashion']].map(([label, to], n) => (
+              <li key={label} className="reveal" style={order(n * 2 + 1)}>
+                <Jump to={to} className="pop block text-center text-[19px] font-semibold">
+                  <svg viewBox="0 0 90 72" aria-hidden className="w-full drop-shadow-md"><path d="M5 12a8 8 0 0 1 8-8h20c5 0 6 6 11 6h32a8 8 0 0 1 8 8v12H5z" fill="#6f9fd8" /><path d="M2 24a6 6 0 0 1 6-6h74a6 6 0 0 1 6 6v38a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8z" fill="#9cc4f2" /></svg>
+                  {label}<span className="sr-only">, go to {to}</span>
+                </Jump>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   )
 }
 
-function Work({ open }: { open: (o: Open) => void }) {
+function Note({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <section id="work" data-nav="work" data-sky tabIndex={-1} className="mx-auto max-w-[1240px] px-4 py-20 md:px-6 md:py-28">
-      <h2 className="h2">my <Mark>work</Mark></h2>
-      <p className="mt-5 text-[20px]">Open a folder to watch the videos inside.</p>
-      <ul className="mt-20 grid grid-cols-2 gap-x-5 gap-y-16 md:mt-28 md:gap-x-8 lg:grid-cols-4">
-        {folders.slice(0, 4).map((f) => (
-          <li key={f.id}>
-            <button type="button" onPointerEnter={loadFinder} onFocus={loadFinder} onClick={() => open({ folder: f.id })} className="folder block w-full cursor-pointer text-left">
-              <span className="relative block aspect-[1/.78]">
-                <span className="absolute inset-x-0 bottom-0 top-[8%]"><span className="absolute left-0 top-0 h-1/4 w-[42%] rounded-t-[14px] bg-[#3f8fcd]" /><span className="absolute inset-x-0 bottom-0 top-[9%] rounded-[14px] rounded-tl-none bg-[#3f8fcd]" /></span>
-                {[0, 2, 1].map((n) => {
-                  const c = f.clips[f.id === 'travel' ? [1, 4, 3][n] : n]
-                  return <span key={n} className={`peek p${n} absolute left-[31%] top-[-16%] w-[38%]`}><img src={media(`v-${c.id}.webp`)} alt="" width={540} height={720} loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-lg border-[3px] border-white object-cover object-[50%_35%]" /></span>
-                })}
-                <span className="front absolute inset-x-0 bottom-0 top-[36%] rounded-[14px] flex flex-col justify-end rounded-[14px] bg-folder p-3.5 shadow-[0_18px_30px_-14px_#1f3c7099] md:p-5">
-                  <span className="text-[clamp(1.200rem,2.300vw,1.750rem)] font-semibold leading-tight tracking-[-.025em]">{f.label}</span>
-                  <span className="text-[16px] md:text-[17px]">{f.clips.length} videos</span>
-                </span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <ul aria-label="Photos" className="mt-16 grid grid-cols-2 items-start gap-4 md:mt-24 md:grid-cols-[1.250fr_1fr_1fr] md:gap-8">
-        {[['rome', 'rome.jpg', 'Denessa posing in front of the Colosseum'], ['alps', 'fairytale.jpg', 'Denessa in a white dress in a green mountain valley'], ['museum', 'museum.jpg', 'Denessa sitting by a tall sunlit window']].map(([img, name, alt], n) => (
-          <li key={img} className={cn(n === 0 && 'col-span-2 md:col-span-1', n === 1 && 'md:mt-14')}>
-            <Window title={name}><img src={media(`${img}.webp`)} alt={alt} width={800} height={1000} loading="lazy" decoding="async" className={cn('w-full object-cover', n === 0 ? 'aspect-square object-[50%_85%] md:aspect-[4/5]' : 'aspect-[4/5] object-[50%_80%]')} /></Window>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-function Note({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="window overflow-hidden rounded-xl bg-note">
-      <div className="flex h-11 items-center gap-3 bg-[#ebe8dc] px-4"><Dots /><span className="text-[15px] font-semibold">Notes</span></div>
-      <div className="p-6 md:p-9"><h3 className="w-fit bg-[#f3dc9b] px-2 py-1 text-[25px] font-semibold tracking-[-.02em]">{title}</h3><div className="mt-6 space-y-6">{children}</div></div>
+    <div className={cn('window reveal rounded-2xl bg-note', className)}>
+      <div aria-hidden className="flex items-center gap-1 px-5 pt-5 text-[#b98516] md:px-7"><ChevronLeft className="size-6" /><span className="text-[17px] font-semibold">Notes</span><Share className="ml-auto size-6" /><CircleEllipsis className="ml-3 size-7" /></div>
+      <div className="px-6 pb-8 pt-4 md:px-9">
+        <h3 className="w-fit border-r-[3px] border-[#d59d1c] bg-[#efd9a0] px-2.5 py-1 text-[24px] font-semibold tracking-[-.02em]">{title}</h3>
+        <div className="mt-5 space-y-5 text-[18px] leading-relaxed">{children}</div>
+      </div>
     </div>
   )
 }
-const Item = ({ t, children }: { t: string; children: ReactNode }) => <div><h4 className="text-[19px] font-semibold">{t}</h4><div className="mt-1 leading-relaxed">{children}</div></div>
+const Term = ({ t, children }: { t: string; children: ReactNode }) => <p><strong className="font-bold italic">{t}:</strong> {children}</p>
+const Trio = ({ list, className }: { list: typeof clips.travel; className?: string }) => <div className={cn('mx-auto grid max-w-[900px] grid-cols-2 gap-x-7 gap-y-10 px-2 sm:grid-cols-3 sm:gap-x-[6%]', className)}>{list.map((c, n) => <Phone key={c.id} clip={c} n={n} />)}</div>
+function Title({ children, sub, before, className }: { children: string; sub: string; before?: string; className?: string }) {
+  return (
+    <div className={cn('relative w-fit', className)}>
+      <h2 className="text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none">{before && <span aria-hidden className="mr-2 text-[.7em]">{before}</span>}<Mark>{children}</Mark></h2>
+      <p className="relative mt-1 text-[clamp(1.500rem,2.900vw,2.200rem)] font-medium leading-tight tracking-[-.03em]">{sub}</p>
+      <Cursor className="absolute -right-7 -bottom-1 max-sm:-bottom-4 max-sm:w-8" />
+    </div>
+  )
+}
+
+function Kiehls() {
+  return (
+    <section id="kiehls" data-nav="work" tabIndex={-1} className="bg-linear-to-b from-[#a0c1ed] to-white to-60%">
+      <div className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
+        <div className="mx-auto max-w-[900px]">
+          <h2 className="text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none"><Mark>Kiehl's</Mark></h2>
+          <div className="relative mt-12 grid grid-cols-3 gap-[5%] px-2">
+            <span aria-hidden className="absolute -left-5 -top-11 z-10 -rotate-12 text-[clamp(3.200rem,7vw,5.200rem)] leading-none drop-shadow-lg">📷</span>
+            {clips.kiehls.slice(0, 3).map((c, n) => <Phone key={c.id} clip={c} n={n} caption={false} />)}
+          </div>
+          <ul className="mt-12 space-y-5 text-[clamp(1.300rem,2.500vw,1.800rem)] font-medium leading-snug tracking-[-.02em]">
+            <li className="flex gap-4"><i aria-hidden className="mt-0.5 size-8 shrink-0 rounded-full bg-[#ea4b50]" />1M+ views on top performing viral content.</li>
+            <li className="flex gap-4"><i aria-hidden className="mt-0.5 size-8 shrink-0 rounded-full bg-marker ring-1 ring-[#d9c23e]" />20% average engagement rate</li>
+          </ul>
+          <div className="mt-16 grid items-start gap-10 sm:grid-cols-[.6fr_1fr] sm:gap-[6%]">
+            <Phone clip={clips.kiehls[3]} caption={false} className="max-sm:mx-auto max-sm:w-[62%] sm:pl-2" />
+            <div>
+              <h3><Sel className="px-3 text-[clamp(2rem,4vw,3rem)] font-medium leading-tight">UGC Creation</Sel></h3>
+              <Note title="Retainer Scope & Impact" className="mt-7">
+                <Term t="Volume">1-2 reels a month, cross-posted on TikTok &amp; Instagram, on a short-term retainer for 3 months.</Term>
+                <Term t="Solo Execution">Solely responsible for the entire production cycle, from initial scripting to final CapCut editing.</Term>
+                <Term t="Viral Engineering">Leveraging trend analysis to create high-retention hooks leading to a peak reach of 1M+ views.</Term>
+                <Term t="Aesthetic Curation">Maintaining Kiehl's visual identity through professional mobile cinematography, lighting and editing.</Term>
+              </Note>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Content() {
+  return (
+    <section id="content" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white">
+      <div className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
+        <Title sub="across niches." className="mx-auto [&>p]:text-right">Content Creation</Title>
+        <Trio list={clips.content} className="mt-14" />
+        <Bubble side="right" className="mx-auto mt-16 lg:mr-[8%]">I create relatable, ready-to-post content for beauty, fashion, lifestyle and travel brands. Each video shows your product in real life, so customers can see how it looks, how it works and why they'd want it.</Bubble>
+      </div>
+    </section>
+  )
+}
+
+function Travel() {
+  return (
+    <section id="travel" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white">
+      <div className={cn(wrap, 'pb-16 pt-24')}>
+        <Title sub="vlogs + trends." before="✈️" className="mx-auto lg:mr-[10%]">travel vlogs</Title>
+        <Trio list={clips.travel} className="mt-14" />
+        <div className="mt-16 grid items-center gap-12 md:grid-cols-[1.200fr_1fr]">
+          <Bubble side="left">Traveling is one of the reasons that made me who I am today. It taught me a lot, and because of that I create Reels and vlogs to show new audiences and businesses what's possible around the world. ✈️</Bubble>
+          <div className="film reveal mx-auto flex w-full max-w-[470px] rotate-3 gap-3 bg-[#2b2329] px-3 py-8">
+            <Photo name="rome" alt="Denessa posing in front of the Colosseum" w={1717} h={2576} sizes="225px" className="aspect-[4/5] w-1/2 object-cover object-[50%_82%]" />
+            <Photo name="museum" alt="Denessa sitting by a tall sunlit window" w={1684} h={2576} sizes="225px" className="aspect-[4/5] w-1/2 object-cover object-[45%_85%]" />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Beauty() {
+  return (
+    <section id="beauty" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white">
+      <div className={cn(wrap, 'pb-16 pt-24')}>
+        <Title sub="ugc + events" before="✨" className="mx-auto">beauty</Title>
+        <Trio list={clips.beauty} className="mt-14" />
+        <Bubble side="left" className="mt-16 lg:ml-[4%]">Beauty was how I started my career in content creation. It was something I felt confident about. Real textures, real application, real results: beauty content that helps customers buy with confidence.</Bubble>
+      </div>
+    </section>
+  )
+}
+
+function Fashion() {
+  return (
+    <section id="fashion" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white">
+      <div className={cn(wrap, 'pb-24 pt-24')}>
+        <Title sub="trendy" className="mx-auto">fashion</Title>
+        <div className="mx-auto mt-14 grid max-w-[1060px] grid-cols-2 gap-x-7 gap-y-10 px-2 md:grid-cols-4 md:gap-x-[4%]">{clips.fashion.map((c, n) => <Phone key={c.id} clip={c} n={n} className={n % 2 ? 'md:mt-16' : ''} />)}</div>
+      </div>
+    </section>
+  )
+}
 
 // Loads the animation only when it is about to be seen; the plain text version holds its place.
 function GrowthStage() {
@@ -236,73 +341,34 @@ function GrowthStage() {
   )
 }
 
-function Kage() {
+function Strategy() {
   return (
-    <section id="kage" data-nav="work" tabIndex={-1} className="bg-white">
-      <div className="mx-auto max-w-[1240px] px-4 py-20 md:px-6 md:py-28">
-        <h2 className="h2"><Mark>Kage Media</Mark> Japan</h2>
-        <p className="mt-5 text-[22px]">Social media strategy</p>
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[.85fr_1.150fr] lg:gap-12">
-          <div className="grid gap-6 sm:grid-cols-2 lg:sticky lg:top-24 lg:grid-cols-1">
-            <GrowthStage />
-            <img src={media('kage.webp')} alt="The Kage Media Instagram page, showing 3,902 followers" width={736} height={1599} loading="lazy" decoding="async" className="aspect-[800/760] w-full rounded-2xl object-cover object-[50%_90%]" />
-          </div>
-          <Note title="Retainer scope and impact">
-            <Item t="Vision"><p>Build Kage into the go-to brand for authentic, hands-on Japanese craft and martial arts experiences in Kansai, by letting the masters, students and the craft itself tell the story. The focus is on trust and curiosity, not selling.</p></Item>
-            <Item t="Result"><p>Grew the account from 200+ to 3.9k followers in 4 months, entirely organically with no paid ads, and reached 250k views on a single video with 13K likes in 3 days.</p></Item>
-            <Item t="What I did">
-              <ul className="list-disc space-y-1.5 pl-5">
-                <li>Defined the brand voice: short, human and curious.</li>
-                <li>Built four content pillars: A Master's Perspective, Student's Experience, Myth Busting, and Behind the Blade.</li>
-                <li>Planned a weekly posting schedule across Instagram, TikTok, YouTube Shorts and X.</li>
-                <li>Wrote filming briefs and interview questions for each reel.</li>
-                <li>Worked with the client on feedback to keep content accurate.</li>
-                <li>Produced monthly analytics reports with month-over-month comparisons.</li>
-              </ul>
-            </Item>
-            <Item t="How I work">
-              <ol className="list-decimal space-y-1.5 pl-5"><li>Research what the audience is curious about.</li><li>Plan a monthly calendar around recurring series.</li><li>Produce with clear briefs and interviews.</li></ol>
-            </Item>
-          </Note>
+    <section id="strategy" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-linear-to-b from-white from-30% to-[#9dbfec]">
+      <div className={cn(wrap, 'pb-24 pt-24 md:pt-28')}>
+        <Title sub="Kage Media Japan" className="mx-auto [&_h2]:text-[clamp(2.600rem,7.600vw,6rem)]">Social Media Strategy</Title>
+        <div className="mx-auto mt-14 grid max-w-[980px] items-center gap-8 md:grid-cols-[.8fr_1fr] md:gap-12">
+          <img src={media('kage.webp')} alt="The Kage Media Instagram page, showing 3,902 followers" width={562} height={886} loading="lazy" decoding="async" className="reveal mx-auto w-full max-w-[400px] rounded-xl shadow-[0_26px_44px_-18px_#1f3c7080]" />
+          <GrowthStage />
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Kiehls({ open }: { open: (o: Open) => void }) {
-  const clips = folders[4].clips
-  return (
-    <section id="kiehls" data-nav="work" tabIndex={-1} className="bg-linear-to-b from-[#a9caf3] to-white">
-      <div className="mx-auto max-w-[1240px] px-4 py-20 md:px-6 md:py-28">
-        <h2 className="h2"><Mark>Kiehl's</Mark></h2>
-        <p className="mt-5 text-[22px]">UGC creation</p>
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.150fr_.85fr] lg:gap-12">
+        <Note title="Retainer Scope & Impact" className="mx-auto mt-14 max-w-[980px]">
+          <p><strong>Vision:</strong> Build Kage into the go-to brand for authentic, hands-on Japanese craft and martial arts experiences in Kansai, by letting the masters, students and the craft itself tell the story. The focus is on trust and curiosity, not selling.</p>
+          <p><strong>Result:</strong> Grew the account from 200+ to 3.9k followers in 4 months, entirely organically, with no paid ads, and garnered 250k views on a single video with 13K likes in 3 days.</p>
           <div>
-            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2">
-              {clips.map((c, n) => (
-                <li key={c.id}>
-                  <button type="button" onPointerEnter={loadFinder} aria-label={`Watch Kiehl's video ${n + 1}`} onClick={() => open({ folder: 'kiehls', clip: c.id })} className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl">
-                    <img src={media(`v-${c.id}.webp`)} alt="" width={540} height={675} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-[50%_22%] transition-transform duration-500 group-hover:scale-[1.04]" />
-                    <span className="absolute bottom-3 left-3 rounded-full bg-white px-4 py-1.5 text-[16px] font-semibold transition-colors group-hover:bg-marker">Watch</span>
-                  </button>
-                </li>
-              ))}
+            <strong>Strategic Execution:</strong>
+            <ul className="mt-2 list-disc space-y-1.5 pl-6">
+              <li>Defined the brand voice: short, human and curious.</li>
+              <li>Built four content pillars: A Master's Perspective, Student's Experience, Myth Busting, and Behind the Blade.</li>
+              <li>Planned a weekly posting schedule across Instagram, TikTok, YouTube Shorts and X.</li>
+              <li>Wrote filming briefs and interview questions for each reel.</li>
+              <li>Worked with the client on feedback to keep content accurate.</li>
+              <li>Produced monthly analytics reports with month-over-month comparisons.</li>
             </ul>
           </div>
-          <div className="space-y-8">
-            <dl className="grid grid-cols-2 gap-6">
-              <div className="flex flex-col-reverse justify-end"><dt className="mt-2 leading-snug">views on top performing viral content</dt><dd className="font-serif text-[64px] italic leading-none">1M+</dd></div>
-              <div className="flex flex-col-reverse justify-end"><dt className="mt-2 leading-snug">average engagement rate</dt><dd className="font-serif text-[64px] italic leading-none">20%</dd></div>
-            </dl>
-            <Note title="Retainer scope and impact">
-              <Item t="Volume"><p>1 to 2 reels a month, cross-posted on TikTok and Instagram, on a 3-month retainer.</p></Item>
-              <Item t="Solo execution"><p>Solely responsible for the entire production cycle, from initial scripting to final CapCut editing.</p></Item>
-              <Item t="Viral engineering"><p>Used trend analysis to create high-retention hooks, leading to a peak reach of 1M+ views.</p></Item>
-              <Item t="Aesthetic curation"><p>Maintained Kiehl's visual identity through professional mobile cinematography, lighting and editing.</p></Item>
-            </Note>
+          <div>
+            <strong>Methodology:</strong>
+            <ol className="mt-2 list-decimal space-y-1.5 pl-6"><li>Research what the audience is curious about.</li><li>Plan a monthly calendar around recurring series.</li><li>Produce with clear briefs and interviews.</li></ol>
           </div>
-        </div>
+        </Note>
       </div>
     </section>
   )
@@ -340,23 +406,13 @@ function Contact({ topic, setTopic }: { topic: string; setTopic: (t: string) => 
           ))}
         </ul>
       </div>
-      <div aria-hidden className="pointer-events-none absolute bottom-0 right-6 hidden h-[94%] w-[330px] overflow-hidden lg:block">
-        <img src={media('standing.webp')} alt="" width={1033} height={1599} loading="lazy" className="absolute bottom-0 left-1/2 h-[130%] w-auto max-w-none -translate-x-[51%]" />
-      </div>
+      <img src={media('standing.webp')} alt="" width={393} height={1224} loading="lazy" className="reveal pointer-events-none absolute bottom-0 right-6 hidden h-[84%] w-auto lg:right-16 lg:block" />
     </section>
   )
 }
 
 export default function App() {
-  const [topic, setTopic] = useState('Content creation')
-  const [open, setOpen] = useState<Open | null>(null)
-  const [used, setUsed] = useState(false)
-  const show = (o: Open | null) => { if (o) setUsed(true); setOpen(o) }
-  useEffect(() => {
-    const on = (e: Event) => { setUsed(true); setOpen((e as CustomEvent<Open>).detail) }
-    addEventListener('open-folder', on)
-    return () => removeEventListener('open-folder', on)
-  }, [])
+  const [topic, setTopic] = useState('Content Creation')
   return (
     <>
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
@@ -367,13 +423,16 @@ export default function App() {
         <About />
         <Services onTopic={setTopic} />
         <Brands />
-        <Work open={show} />
-        <Kage />
-        <Kiehls open={show} />
+        <Kiehls />
+        <Content />
+        <Travel />
+        <Beauty />
+        <Fashion />
+        <Strategy />
         <Contact topic={topic} setTopic={setTopic} />
       </main>
-      <footer className="bg-ink px-4 pb-24 pt-6 text-center text-[16px] text-white md:pb-6">Denessa Sun, Kuala Lumpur</footer>
-      {used && <Suspense><Finder open={open} onChange={show} /></Suspense>}
+      {/* 99%: a fully solid strip makes Chrome drop part of the animated sky behind it */}
+      <footer className="relative bg-ink/99 px-4 py-6 text-center text-[16px] text-white">Denessa Sun, Kuala Lumpur</footer>
     </>
   )
 }

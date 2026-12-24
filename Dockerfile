@@ -1,4 +1,4 @@
-# 1. Full-quality photos and videos (skipped for anything already in public/media)
+# 1. Full videos (skipped for any already in public/media)
 FROM node:22-slim AS deps
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app

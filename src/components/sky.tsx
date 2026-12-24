@@ -34,7 +34,7 @@ export function Sky() {
     let io: IntersectionObserver | undefined
     let resize: (() => void) | undefined
     const start = () => {
-      const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' })
+      const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power' })
       if (!gl || stop) return
       const prog = gl.createProgram()!
       for (const [type, src] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]] as const) {
@@ -71,5 +71,5 @@ export function Sky() {
     const timer = setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(start) : start()), 1800)
     return () => { stop = true; clearTimeout(timer); cancelAnimationFrame(raf); io?.disconnect(); if (resize) removeEventListener('resize', resize) }
   }, [])
-  return <div aria-hidden className="sky fixed inset-0 -z-10 h-lvh"><canvas ref={ref} className="size-full opacity-0 transition-opacity duration-[1500ms]" /></div>
+  return <div aria-hidden className="sky fixed inset-0 -z-10 h-lvh transform-gpu"><canvas ref={ref} className="size-full opacity-0 transition-opacity duration-[1500ms]" /></div>
 }
