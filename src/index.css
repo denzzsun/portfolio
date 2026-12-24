@@ -53,12 +53,14 @@
 .pop:hover, .pop:focus-visible { transform: scale(1.1) rotate(-3deg); }
 
 @media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 6s ease-in-out 1s infinite; }
   .cursor { animation: nudge 3.200s ease-in-out infinite; }
   @supports (animation-timeline: view()) {
     .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry calc(0% + var(--n, 0) * 7%) entry calc(42% + var(--n, 0) * 7%); }
     .stick { animation: stick linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--n, 0) * 18%) entry calc(110% + var(--n, 0) * 18%); }
   }
 }
+@keyframes float { 50% { translate: 0 -9px; } }
 @keyframes nudge { 50% { translate: -7px -9px; } }
 @keyframes reveal { from { opacity: 0; translate: 0 70px; scale: .92; } }
 @keyframes stick { from { opacity: 0; scale: .3; } }

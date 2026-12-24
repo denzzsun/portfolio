@@ -55,23 +55,7 @@ const wrap = 'mx-auto max-w-[1240px] px-4 md:px-6'
 const letters = (word: string, from: number) => [...word].map((c, n) => <span key={n} className="boot-letter" style={i(n + from)}>{c}</span>)
 
 function Hero() {
-  const files = [
-    ['cafe', 'social media.jpg', 'strategy', 1909, 2576, 'left-[2%] top-0 w-[44%]', 'object-[60%_78%]'],
-    ['beauty', 'beauty.jpg', 'beauty', 1932, 2576, 'left-[56%] top-[27%] w-[40%]', 'object-[50%_35%]'],
-    ['travel', 'travel.jpg', 'travel', 1717, 2576, 'left-[12%] top-[56%] w-[45%]', 'object-[70%_60%]'],
-  ] as const
-  const Proof = ({ from }: { from: number }) => (
-    <ul className="grid content-center gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-7">
-      {proof.slice(from, from + 2).map((p, n) => (
-        <li key={p.title} className={cn('reveal', n === from / 2 && 'lg:translate-x-3')} style={order(n * 2)}>
-          <Jump to={p.to} className="pop block rounded-2xl bg-white px-6 py-5 shadow-[0_14px_30px_-16px_#1f3c7099] hover:bg-marker">
-            <strong className="block text-[24px] font-semibold leading-tight tracking-[-.02em]">{p.title}</strong>
-            <span className="mt-1 block text-[17px] leading-snug">{p.text}</span>
-          </Jump>
-        </li>
-      ))}
-    </ul>
-  )
+  const files = [['cafe', 'social media.jpg', 'strategy', 1909, 2576, 'object-[60%_78%]'], ['beauty', 'beauty.jpg', 'beauty', 1932, 2576, 'object-[50%_35%]'], ['travel', 'travel.jpg', 'travel', 1717, 2576, 'object-[70%_60%]']] as const
   return (
     <section id="home" data-nav="home" data-sky tabIndex={-1} className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
       <div className="grid gap-10 sm:grid-cols-[1.080fr_1fr] sm:gap-7">
@@ -89,27 +73,35 @@ function Hero() {
             <Button asChild variant="outline"><Jump to="work">See my work</Jump></Button>
           </div>
         </div>
-        <div className="boot-window relative">
-          <Window title="denessa.png" dots={false}>
-            <Photo eager name="hero" alt="Denessa in a cosy rustic café, holding a burgundy woven bag" w={1665} h={2576} sizes="(min-width: 1240px) 520px, (min-width: 640px) 43vw, 92vw" className="aspect-[412/457] w-full object-cover object-[50%_62%]" />
-          </Window>
-          <Cursor className="absolute -bottom-6 right-1 w-11" />
+        <div className="flex items-start gap-3 lg:gap-5">
+          <div className="boot-window relative min-w-0 flex-1">
+            <Window title="denessa.png" dots={false} className="float">
+              <Photo eager name="hero" alt="Denessa in a cosy rustic café, holding a burgundy woven bag" w={1665} h={2576} sizes="(min-width: 1240px) 460px, (min-width: 640px) 38vw, 74vw" className="aspect-[412/480] w-full object-cover object-[50%_62%]" />
+            </Window>
+            <Cursor className="absolute -bottom-6 right-1 w-11" />
+          </div>
+          <ul className="w-[74px] shrink-0 space-y-5 pt-1 lg:w-[88px] lg:space-y-7">
+            {files.map(([img, name, to, w, h, crop]) => (
+              <li key={img}>
+                <Jump to={to} className="group block text-center">
+                  <span className="mx-auto block w-[60px] bg-[#dcdcde] p-1 shadow-[0_8px_16px_-8px_#1f3c7080] group-hover:bg-marker lg:w-[70px]"><Photo name={img} alt="" w={w} h={h} sizes="70px" className={cn('aspect-[3/4] w-full object-cover', crop)} /></span>
+                  <span className="mt-1.5 block text-[14px] font-medium leading-tight lg:text-[15px]">{name}</span>
+                </Jump>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <div className="mt-16 grid items-center gap-10 lg:mt-10 lg:grid-cols-[1fr_1.500fr_1fr]">
-        <Proof from={0} />
-        <ul className="relative mx-auto aspect-[1/1.500] w-full max-w-[470px]">
-          {files.map(([img, name, to, w, h, spot, crop], n) => (
-            <li key={img} className={cn('reveal absolute', spot)} style={order(n)}>
-              <Jump to={to} className="pop block text-center">
-                <span className="block bg-[#dcdcde] p-[7%] shadow-[0_18px_30px_-14px_#1f3c7080]"><Photo name={img} alt="" w={w} h={h} sizes="220px" className={cn('aspect-[3/4] w-full object-cover', crop)} /></span>
-                <span className="mt-2 block text-[18px] font-medium">{name}</span>
-              </Jump>
-            </li>
-          ))}
-        </ul>
-        <Proof from={2} />
-      </div>
+      <ul aria-label="Results" className="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        {proof.map((p, n) => (
+          <li key={p.title} className="reveal" style={order(n)}>
+            <Jump to={p.to} className="pop block h-full rounded-2xl bg-white px-5 py-4 shadow-[0_14px_30px_-16px_#1f3c7099] hover:bg-marker">
+              <strong className="block text-[22px] font-semibold leading-tight tracking-[-.02em]">{p.title}</strong>
+              <span className="mt-1 block text-[17px] leading-snug">{p.text}</span>
+            </Jump>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
