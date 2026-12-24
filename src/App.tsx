@@ -117,7 +117,9 @@ function About() {
   ]
   return (
     <section id="about" data-nav="about" tabIndex={-1} className="overflow-x-clip bg-white">
-      <div className={cn(wrap, 'grid items-start gap-16 pb-20 pt-24 md:grid-cols-[1.050fr_1fr] md:gap-[7%] md:pb-28 md:pt-36')}>
+      <div className={cn(wrap, 'pb-20 pt-24 md:pb-28 md:pt-28')}>
+        <h2 className="h2 text-center">what you need to <Mark className="wipe">know</Mark></h2>
+        <div className="mt-10 grid items-start gap-16 md:mt-14 md:grid-cols-[1.050fr_1fr] md:gap-[7%]">
         <div className="@container relative order-2 md:order-1">
           <div className="relative pt-[26cqw]">
             <svg aria-hidden viewBox="0 0 522 130" className="absolute inset-x-0 top-[18.500cqw] w-full"><defs><linearGradient id="back" x2="0" y2="1"><stop stopColor="#5fabe0" /><stop offset="1" stopColor="#3f8bcb" /></linearGradient></defs><path d="M0 130V36A36 36 0 0 1 36 0H146C178 0 190 39 226 39H488A34 34 0 0 1 522 73V130Z" fill="url(#back)" /></svg>
@@ -131,8 +133,7 @@ function About() {
           <p className="mt-7 text-center"><Sel className="px-3 text-[clamp(1.900rem,3.300vw,2.600rem)] font-medium leading-tight tracking-[-.03em]">tools &amp; skills</Sel></p>
         </div>
         <div className="order-1 md:order-2 md:pt-6">
-          <h2 className="text-[clamp(2.300rem,3.900vw,3.200rem)]">what you need to <Mark className="wipe text-[1.120em]">know</Mark></h2>
-          <div className="mt-6 max-w-[34em] space-y-6 text-[clamp(1.150rem,1.700vw,1.350rem)] leading-[1.450] tracking-[-.01em]">
+          <div className="max-w-[34em] space-y-6 text-[clamp(1.150rem,1.700vw,1.350rem)] leading-[1.450] tracking-[-.01em]">
             <Words>Hi, I'm Denessa! I'm a KL-based travel, lifestyle, beauty and fashion creator with a background in social media/creative strategy.</Words>
             <Words>I make content that looks beautiful and gives people a reason to stop scrolling.</Words>
           </div>
@@ -140,6 +141,7 @@ function About() {
           <ul className="pixel mt-8 space-y-6 text-[24px] leading-[1.400]">
             {facts.map(([color, text]) => <li key={color} className="flex items-start gap-3"><i aria-hidden className="mt-0.5 size-7 shrink-0 rounded-full" style={{ background: color }} /><span>{text}</span></li>)}
           </ul>
+        </div>
         </div>
       </div>
     </section>
@@ -180,7 +182,7 @@ function Brands() {
   ))
   return (
     <section id="work" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white pb-20 pt-24 md:pb-24 md:pt-32">
-      <h2 className={cn(wrap, 'h2')}>brands I've <Mark className="wipe">worked</Mark> with</h2>
+      <h2 className={cn(wrap, 'h2 text-center')}>brands I've <Mark className="wipe">worked</Mark> with</h2>
       <MarqueeLens rows={[row(logos.slice(0, 11)), row(logos.slice(11))]} />
     </section>
   )
@@ -199,7 +201,7 @@ function Note({ title, children, className }: { title: string; children: ReactNo
 }
 function Title({ children, sub, before, className }: { children: string; sub: string; before?: string; className?: string }) {
   return (
-    <div className={cn('relative w-fit', className)}>
+    <div className={cn('relative mx-auto w-fit text-center', className)}>
       <h2 className="text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none">{before && <span aria-hidden className="mr-2 text-[.7em]">{before}</span>}<Mark className="wipe">{children}</Mark></h2>
       <p className="relative mt-1 text-[clamp(1.500rem,2.900vw,2.200rem)] font-medium leading-tight tracking-[-.03em]">{sub}</p>
       <Cursor className="absolute -right-7 -bottom-1 max-sm:-bottom-4 max-sm:w-8" />
@@ -212,7 +214,7 @@ function Kiehls() {
     <section id="kiehls" data-nav="work" tabIndex={-1} className="bg-linear-to-b from-[#a0c1ed] to-white to-60%">
       <div className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
         <div className="mx-auto max-w-[1140px]">
-          <h2 className="mx-auto max-w-[800px] text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none"><Mark className="wipe">Kiehl's</Mark></h2>
+          <h2 className="text-center text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none"><Mark className="wipe">Kiehl's</Mark></h2>
           <div className="relative mx-auto mt-12 grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
             <span aria-hidden className="absolute -left-4 -top-9 z-10 -rotate-12 text-[clamp(2.800rem,4.500vw,3.800rem)] leading-none drop-shadow-lg">📷</span>
             {clips.kiehls.map((c, n) => <Phone key={c.id} clip={c} n={n} caption={false} />)}
@@ -242,7 +244,7 @@ function Content() {
   return (
     <section id="content" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white">
       <div className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
-        <Title sub="across niches." className="mx-auto [&>p]:text-right">Content Creation</Title>
+        <Title sub="across niches.">Content Creation</Title>
         <Phones list={clips.content} what="brand videos" />
         <Bubble side="right" className="mx-auto mt-16 lg:mr-[8%]">I create relatable, ready-to-post content for beauty, fashion, lifestyle and travel brands. Each video shows your product in real life, so customers can see how it looks, how it works and why they'd want it.</Bubble>
       </div>
@@ -254,7 +256,7 @@ function Travel() {
   return (
     <section id="travel" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white">
       <div className={cn(wrap, 'pb-16 pt-24')}>
-        <Title sub="vlogs + trends." before="✈️" className="mx-auto lg:mr-[10%]">travel vlogs</Title>
+        <Title sub="vlogs + trends." before="✈️">travel vlogs</Title>
         <Phones list={clips.travel} what="trips" />
         <Bubble side="left" className="mt-16 lg:ml-[4%]">Traveling is one of the reasons that made me who I am today. It taught me a lot, and because of that I create Reels and vlogs to show new audiences and businesses what's possible around the world. ✈️</Bubble>
       </div>
@@ -266,7 +268,7 @@ function Beauty() {
   return (
     <section id="beauty" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white">
       <div className={cn(wrap, 'pb-16 pt-24')}>
-        <Title sub="ugc + events" before="✨" className="mx-auto">beauty</Title>
+        <Title sub="ugc + events" before="✨">beauty</Title>
         <Phones list={clips.beauty} what="beauty videos" />
         <Bubble side="left" className="mt-16 lg:ml-[4%]">Beauty was how I started my career in content creation. It was something I felt confident about. Real textures, real application, real results: beauty content that helps customers buy with confidence.</Bubble>
       </div>
@@ -278,7 +280,7 @@ function Fashion() {
   return (
     <section id="fashion" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-white">
       <div className={cn(wrap, 'pb-24 pt-24')}>
-        <Title sub="trendy" className="mx-auto">fashion</Title>
+        <Title sub="trendy">fashion</Title>
         <Phones list={clips.fashion} what="fashion videos" />
       </div>
     </section>
@@ -307,7 +309,7 @@ function Strategy() {
   return (
     <section id="strategy" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-linear-to-b from-white from-30% to-[#9dbfec]">
       <div className={cn(wrap, 'pb-24 pt-24 md:pt-28')}>
-        <Title sub="Kage Media Japan" className="mx-auto [&_h2]:text-[clamp(2.600rem,7.600vw,6rem)]">Social Media Strategy</Title>
+        <Title sub="Kage Media Japan" className="[&_h2]:text-[clamp(2.600rem,7.600vw,6rem)]">Social Media Strategy</Title>
         <div className="mx-auto mt-14 grid max-w-[1140px] items-start gap-10 md:grid-cols-[.8fr_1fr] md:gap-[6%]">
           <img src={media('kage.webp')} alt="The Kage Media Instagram page, showing 3,902 followers" width={562} height={886} loading="lazy" decoding="async" className="reveal mx-auto w-full max-w-[430px] rounded-xl shadow-[0_26px_44px_-18px_#1f3c7080] md:sticky md:top-24" />
           <div className="space-y-8">
@@ -344,8 +346,8 @@ function Contact({ topic, setTopic }: { topic: string; setTopic: (t: string) => 
   const copy = async () => { try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 2200) } catch { /* the address is shown as text beside the button */ } }
   return (
     <section id="contact" data-nav="contact" data-sky tabIndex={-1} className="relative mx-auto max-w-[1240px] px-4 pt-20 md:px-6 md:pt-28">
-      <h2 className="h2">if you're <Mark className="wipe">ready</Mark></h2>
-      <p className="mt-5 font-serif text-[clamp(2rem,4vw,3rem)] italic leading-tight">Let's create magic together!</p>
+      <h2 className="h2 text-center">if you're <Mark className="wipe">ready</Mark></h2>
+      <p className="mt-5 text-center font-serif text-[clamp(2rem,4vw,3rem)] italic leading-tight">Let's create magic together!</p>
       <div className="relative z-10 mt-10 max-w-[760px] pb-12 md:pb-24 lg:max-w-[56%]">
         <Window title="New message" className="">
           <dl className="divide-y divide-[#d8dce6] px-6 md:px-8">
