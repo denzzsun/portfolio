@@ -38,10 +38,10 @@ export function CountUp({ from, to }: { from: number; to: number }) {
 export function Row({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
   return (
     <details className="row border-b border-[#d9d2ba] last:border-b-0" open={open}>
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[20px] font-semibold hover:text-bubble">
-        {title}<span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white"><Plus className="plus size-5" /></span>
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 text-[17px] font-semibold hover:text-bubble">
+        {title}<span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white"><Plus className="plus size-4.5" /></span>
       </summary>
-      <div className="max-w-[62ch] pb-6 text-[18px] leading-relaxed">{children}</div>
+      <div className="max-w-[62ch] pb-4 text-[16px] leading-relaxed">{children}</div>
     </details>
   )
 }

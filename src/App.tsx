@@ -191,10 +191,10 @@ function Brands() {
 function Note({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={cn('window reveal rounded-2xl bg-note', className)}>
-      <div aria-hidden className="flex items-center gap-1 px-5 pt-5 text-[#b98516] md:px-7"><ChevronLeft className="size-6" /><span className="text-[17px] font-semibold">Notes</span><Share className="ml-auto size-6" /><CircleEllipsis className="ml-3 size-7" /></div>
-      <div className="px-6 pb-8 pt-4 md:px-9">
-        <h3 className="w-fit border-r-[3px] border-[#d59d1c] bg-[#efd9a0] px-2.5 py-1 text-[24px] font-semibold tracking-[-.02em]">{title}</h3>
-        <div className="mt-5 text-[18px] leading-relaxed">{children}</div>
+      <div aria-hidden className="flex items-center gap-1 px-4 pt-4 text-[#b98516] md:px-5"><ChevronLeft className="size-5" /><span className="text-[15px] font-semibold">Notes</span><Share className="ml-auto size-5" /><CircleEllipsis className="ml-3 size-5.5" /></div>
+      <div className="px-5 pb-6 pt-3 md:px-6">
+        <h3 className="w-fit border-r-[3px] border-[#d59d1c] bg-[#efd9a0] px-2 py-0.5 text-[20px] font-semibold tracking-[-.02em]">{title}</h3>
+        <div className="mt-3 text-[16px] leading-relaxed">{children}</div>
       </div>
     </div>
   )
@@ -219,12 +219,12 @@ function Kiehls() {
             <span aria-hidden className="absolute -left-4 -top-9 z-10 -rotate-12 text-[clamp(2.800rem,4.500vw,3.800rem)] leading-none drop-shadow-lg">📷</span>
             {clips.kiehls.map((c, n) => <Phone key={c.id} clip={c} n={n} caption={false} />)}
           </div>
-          <div className="mt-16 grid items-start gap-10 md:grid-cols-[.8fr_1fr] md:gap-[7%]">
+          <div className="mx-auto mt-14 grid max-w-[880px] items-start gap-9 md:grid-cols-[.8fr_1fr] md:gap-[6%]">
             <div>
-              <h3><Sel className="px-3 text-[clamp(2rem,4vw,3rem)] font-medium leading-tight">UGC Creation</Sel></h3>
-              <ul className="mt-9 space-y-5 text-[clamp(1.300rem,2.200vw,1.650rem)] font-medium leading-snug tracking-[-.02em]">
-                <li className="flex gap-4"><i aria-hidden className="mt-0.5 size-8 shrink-0 rounded-full bg-[#ea4b50]" /><span><CountUp from={0} to={1} />M+ views on top performing viral content</span></li>
-                <li className="flex gap-4"><i aria-hidden className="mt-0.5 size-8 shrink-0 rounded-full bg-marker ring-1 ring-[#d9c23e]" /><span><CountUp from={0} to={20} />% average engagement rate</span></li>
+              <h3><Sel className="px-3 text-[clamp(1.700rem,2.700vw,2.100rem)] font-medium leading-tight">UGC Creation</Sel></h3>
+              <ul className="mt-6 space-y-3.5 text-[clamp(1.120rem,1.500vw,1.250rem)] font-medium leading-snug tracking-[-.02em]">
+                <li className="flex gap-3"><i aria-hidden className="mt-0.5 size-6 shrink-0 rounded-full bg-[#ea4b50]" /><span><CountUp from={0} to={1} />M+ views on top performing viral content</span></li>
+                <li className="flex gap-3"><i aria-hidden className="mt-0.5 size-6 shrink-0 rounded-full bg-marker ring-1 ring-[#d9c23e]" /><span><CountUp from={0} to={20} />% average engagement rate</span></li>
               </ul>
             </div>
             <Note title="Retainer Scope & Impact">
@@ -309,10 +309,10 @@ function Strategy() {
   return (
     <section id="strategy" data-nav="work" tabIndex={-1} className="overflow-x-clip bg-linear-to-b from-white from-30% to-[#9dbfec]">
       <div className={cn(wrap, 'pb-24 pt-24 md:pt-28')}>
-        <Title sub="Kage Media Japan" className="[&_h2]:text-[clamp(2.600rem,7.600vw,6rem)]">Social Media Strategy</Title>
-        <div className="mx-auto mt-14 grid max-w-[1140px] items-start gap-10 md:grid-cols-[.8fr_1fr] md:gap-[6%]">
-          <img src={media('kage.webp')} alt="The Kage Media Instagram page, showing 3,902 followers" width={562} height={886} loading="lazy" decoding="async" className="reveal mx-auto w-full max-w-[430px] rounded-xl shadow-[0_26px_44px_-18px_#1f3c7080] md:sticky md:top-24" />
-          <div className="space-y-8">
+        <Title sub="Kage Media Japan" className="[&_h2]:text-[clamp(2.300rem,5vw,4rem)]">Social Media Strategy</Title>
+        <div className="mx-auto mt-12 grid max-w-[880px] items-start gap-10 md:grid-cols-[.8fr_1fr] md:gap-[6%]">
+          <img src={media('kage.webp')} alt="The Kage Media Instagram page, showing 3,902 followers" width={562} height={886} loading="lazy" decoding="async" className="reveal mx-auto w-full max-w-[320px] rounded-xl shadow-[0_26px_44px_-18px_#1f3c7080] md:sticky md:top-24" />
+          <div className="space-y-6">
             <GrowthStage />
             <Note title="Retainer Scope & Impact">
               <Row open title="Result">Grew the account from 200+ to 3.9k followers in 4 months, entirely organically, with no paid ads, and garnered 250k views on a single video with 13K likes in 3 days.</Row>
