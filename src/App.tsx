@@ -165,11 +165,11 @@ function Services({ onTopic }: { onTopic: (t: string) => void }) {
             </li>
           ))}
         </ul>
-        <div className="h-44 md:h-[31vw] xl:h-20" />
+        <div className="h-44 md:h-[23vw] xl:h-24" />
       </div>
-      {/* At the page's right edge, tucked behind the cards, sitting on the dock */}
-      <img src={media('mirror.webp')} alt="Denessa taking a mirror photo behind her laptop" width={539} height={809} loading="lazy" className="pointer-events-none absolute right-0 bottom-[calc(8.500vw+18px)] w-[130px] md:w-[22vw] xl:w-[clamp(320px,25vw,380px)] md:bottom-[calc(min(8.500vw,134px)+22px)]" />
-      <div className="relative z-10 px-2 pb-4 md:px-5 md:pb-6"><Dock /></div>
+      {/* At the page's right edge, tucked behind the cards */}
+      <img src={media('mirror.webp')} alt="Denessa taking a mirror photo behind her laptop" width={539} height={809} loading="lazy" className="pointer-events-none absolute right-0 bottom-[calc(7vw+18px)] w-[130px] md:w-[22vw] xl:w-[clamp(320px,25vw,380px)] md:bottom-0" />
+      <div className="relative z-10 mx-auto w-[82%] pb-4 md:w-[56%] md:max-w-[680px] md:pb-7"><Dock /></div>
     </section>
   )
 }
