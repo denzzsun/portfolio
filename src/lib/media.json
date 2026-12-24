@@ -1,0 +1,145 @@
+{
+ "site": "https://boar-zq5jxk.my.canva.site/",
+ "images": {
+  "hero": "7c8989c40b46a479f0731d229053200e.jpg",
+  "alps": "b46516df2b74c8691d77c2d3e67915e6.jpg",
+  "kage": "a3ab7d79245c006c3f41bb27eb3a9c26.png",
+  "sea": "fff835e272c8114f839963fed59a53b2.jpg",
+  "cafe": "f05c42455252e35369121096cef98c36.jpg",
+  "beauty": "b2823789ec51107883e1d4c61d2f0f9b.jpg",
+  "museum": "772547231cba01b021f3a2340361d979.jpg",
+  "rome": "9985cc22eefcb4d53a11f2833107d874.jpg",
+  "sitting": "4f84102f9da6c7d71fd7b0e522c87ad4.png",
+  "standing": "fd2d628618f2c24b7d50db08a27a72ce.png"
+ },
+ "videos": {
+  "waig": [
+   "93f8ea98c6ae34fda0876c2fc3840674",
+   "d586802dca5e9b4ebec857a2d89526cf"
+  ],
+  "calpis": [
+   "b56a1676d59b174c0708a9b7eacc987c",
+   "b7faa8d0ceefd411247c3d1a3cc16983"
+  ],
+  "nike": [
+   "504f01b10e290c61625517a92947b062",
+   "8a9a9197c35f0b21e37f30c433385708"
+  ],
+  "aurous": [
+   "d5c7a19a183ef7dd368e0fff6075989c",
+   "98e0fc50d0198c12aa1ccdccbc37048d"
+  ],
+  "savan-1": [
+   "b7aa7e15a5512e39743b10c1b4f8d299",
+   "56db84e65f5c0e202b0c38f902f26fe0"
+  ],
+  "savan-2": [
+   "7926c50ac61f4836b53d6134b658cc77",
+   "221f9dec48bb0bcff3df77fb18da1b1f"
+  ],
+  "danang": [
+   "a47b11e5dd3c75edccbad8980d49c1e1",
+   "4ca7316e71a4d7ac259485fc00a5f928"
+  ],
+  "london": [
+   "0a3bb27519a2f5c659d0525da7c6207c",
+   "ed2864a853fe4367eca844988c6b495f"
+  ],
+  "europe": [
+   "4011dac050095ceb1b0c158fd36a2101",
+   "61ff623d59d8c0279bca8b886624fb2d"
+  ],
+  "brussels": [
+   "6f59f3f13ec4bcbff46c94ad35da347b",
+   "01cf34ce321c7ec19b09e2ce6eb9cd86"
+  ],
+  "tahoe": [
+   "3417b03ce0f7f63dfacbb99841fd9af0",
+   "489401b16e4a2e02c945f67cec9a20d5"
+  ],
+  "krabi": [
+   "c9561a278fd40ccc49511bbdb8b4fd46",
+   "5a05564e4ccdd29365c123fead00f482"
+  ],
+  "kundal": [
+   "8956c8b8e1bf14dfeefd413c89a5e4ef",
+   "f1e35c2a04e590ea427709557b32c8ea"
+  ],
+  "vmedi": [
+   "df9f52294c432e7ded53de7d9f6c260a",
+   "efbc978809ec822e7e24cf36cbb93138"
+  ],
+  "loreal": [
+   "620180ab607a609b9a689a3ccd98efa8",
+   "88507bc234e0e615c2e722faf91ccaad"
+  ],
+  "moody": [
+   "ddf274bec987e7ae5eab4afae49d35c3",
+   "0cdf6b1acba5fd8ef7a89486bada648d"
+  ],
+  "chloe": [
+   "c8041238f5fd1fbfd433dbd8358159f3",
+   "9fed89730a7031ec0b6c7b7409fa6051"
+  ],
+  "shu": [
+   "fca85e7045758616210361f205e6cad9",
+   "670bcb790d4bf674d13d4a9dbf36e423"
+  ],
+  "sundays": [
+   "8c3563069e931ef4d5e8ca83a5dcbd23",
+   "f7895ccec18d199f658f82e0b7bff3d3"
+  ],
+  "zalora-1": [
+   "b562ca246e38a951ae089bf0f5e71b3a",
+   "d9641a7573303e6ddd6b659f3e9b76e9"
+  ],
+  "lululemon": [
+   "c0d22d73921c2f04e0c6772025bf2509",
+   "c12537fb248dab4e9970b18bde5c5e48"
+  ],
+  "zalora-2": [
+   "e5f84f57a5518769814db6acdaeeee80",
+   "31bbd947985036fe72885d171d1d0461"
+  ],
+  "kiehls-1": [
+   "f6f4912913bfd017c8fcab1edcb919b2",
+   "5bc27568c3b42d67ca9eb7f1d96802b5"
+  ],
+  "kiehls-2": [
+   "1856af460f5e21103817ac86c3716399",
+   "6da190f0b03cc0bd8a3ef4816cb050d5"
+  ],
+  "kiehls-3": [
+   "1ae69ef1940c62f084be607a1f7c473d",
+   "0e38cad4f1bcc5042d378a05b19a16aa"
+  ],
+  "kiehls-4": [
+   "40ab2fbf8c88138edb556a7f85c117e3",
+   "d150bd2f3e8d783ca1df6ef2ca1c6184"
+  ]
+ },
+ "logos": {
+  "loreal": "50e7dfe9064ba7801f4413e28eeb0891.png",
+  "lazada": "e3030113d9021d351a1362748a49d8a0.png",
+  "shu": "5049035acf383c76f37c7e2a92039d7f.png",
+  "vaseline": "f216a620c6099ac79e25d2fa079265a4.png",
+  "kundal": "26a49a64e53f58c637b09c2678f41af5.png",
+  "kiehls": "dd025a20d80a39e0bb2df4c8d3ec9fb8.png",
+  "moody": "0cbf4a68a5d05177b0d6c7be5089b587.png",
+  "vmedi": "923dcef82f4a28955e6e788d00f7626f.png",
+  "charles-keith": "c46150d2f9b0eb5f2956751b03ed5cf5.png",
+  "panasonic": "44d3b3d5186ddcb7c60195237dc5b124.png",
+  "emart": "8b04448db163f9c65c9ccb1a9918ab96.png",
+  "calpis": "b098c57ec270dfc9135b4d8dd18c508e.png",
+  "3ce": "880042bd7ec00378300f6b0c762b2166.png",
+  "lululemon": "dbf82689f1abf961b30f8c86cf9a8a36.png",
+  "relax": "ac6dfb961ff015a22352548ebcc29f28.png",
+  "nihon": "a8d101f958d9b3871daf4da61b0dc5cb.png",
+  "saborino": "7cde0fb4e42477e520165c1ef13dfaa9.png",
+  "niud": "e528be3a6a99099494f394b19964f21f.png",
+  "farmskin": "f5f10a260a0292757d8a3c4e82223beb.png",
+  "rimmel": "51e109c82b29ac211aa5a2c701f127d2.png",
+  "vt": "0bdd99f5ba5a1f1f672805f1e29cfcd4.png",
+  "ordinary": "3de81e3b0b92db0e02577ff409783aa8.png"
+ }
+}

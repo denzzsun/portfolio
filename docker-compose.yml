@@ -1,0 +1,5 @@
+services:
+  portfolio:
+    build: .
+    ports: ["${PORT:-9991}:9991"]
+    restart: unless-stopped
