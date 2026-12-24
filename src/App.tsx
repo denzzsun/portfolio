@@ -134,7 +134,7 @@ function About() {
         </div>
         <div className="order-1 md:order-2 md:pt-6">
           <div className="max-w-[34em] space-y-6 text-[clamp(1.150rem,1.700vw,1.350rem)] leading-[1.450] tracking-[-.01em]">
-            <Words>Hi, I'm Denessa! I'm a KL-based travel, lifestyle, beauty and fashion creator with a background in social media/creative strategy.</Words>
+            <Words>Hi, I'm Denessa! I'm a Kuala Lumpur-based travel, lifestyle, beauty and fashion creator with a background in social media/creative strategy.</Words>
             <Words>I make content that looks beautiful and gives people a reason to stop scrolling.</Words>
           </div>
           <p className="mt-7 text-[clamp(1.900rem,3.400vw,2.700rem)] leading-tight"><Mark>Let's create something you'll love!</Mark></p>
@@ -215,7 +215,7 @@ function Kiehls() {
       <div className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
         <div className="mx-auto max-w-[1140px]">
           <h2 className="text-center text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none"><Mark className="wipe">Kiehl's</Mark></h2>
-          <div className="relative mx-auto mt-12 grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
+          <div className="relative mx-auto mt-12 grid max-w-[270px] grid-cols-2 gap-x-7 gap-y-8 px-2 sm:max-w-[620px] sm:grid-cols-4 sm:gap-x-[5%]">
             <span aria-hidden className="absolute -left-4 -top-9 z-10 -rotate-12 text-[clamp(2.800rem,4.500vw,3.800rem)] leading-none drop-shadow-lg">📷</span>
             {clips.kiehls.map((c, n) => <Phone key={c.id} clip={c} n={n} caption={false} />)}
           </div>
