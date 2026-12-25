@@ -13,13 +13,12 @@
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/jersey-10": "^5.3.1",
     "@radix-ui/react-slot": "^1.5.4",
-    "@remotion/player": "^4.0.551",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.551",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {

@@ -8,9 +8,9 @@
 The videos are in `public/media`: `name-loop.mp4` is the short silent loop that plays on the page, `name.mp4` is the full video that opens with sound, and `v-name.webp` is its cover.
 
 ## Change things
-- Words, videos, brands and services: `src/lib/content.ts`
-- Page layout: `src/App.tsx`. Colours and fonts: `src/index.css`
+- Videos, brands, services and contact details: `src/lib/content.ts`
+- Page layout: `src/App.tsx` and `src/components/sections/`. Colours, fonts and motion: `src/index.css`
 - Work on it live: `./setup.sh` once (installs Homebrew, git, nvm and Node 22 if missing), then `make dev`, then http://localhost:5173
 
 ## Built with
-React 19 with React Compiler, Tailwind CSS 4, Vite, shadcn/ui (button), Remotion (Kage Media animation), and cloud noise from [glsl-studies](https://github.com/gokayfem/glsl-studies) (MIT, see `licenses/`). Remotion is free for individuals and small teams; larger companies need a [licence](https://remotion.dev/license).
+React 19 with React Compiler, Tailwind CSS 4, Vite, shadcn/ui (button), Magic UI components (TypingAnimation, NumberTicker) via Motion, and cloud noise from [glsl-studies](https://github.com/gokayfem/glsl-studies) (MIT, see `licenses/`).
