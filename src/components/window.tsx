@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { cn, media } from '@/lib/utils'
 
-function Dots() {
+export function Dots() {
   return (
     <span aria-hidden className="flex gap-1.5">
       {['#f0524f', '#fce76a', '#8dc63f'].map((color) => (
@@ -23,7 +23,7 @@ export function Window({
   children: ReactNode
 }) {
   return (
-    <div className={cn('window overflow-hidden rounded-xl bg-white', className)}>
+    <div className={cn('window overflow-hidden rounded-card bg-white', className)}>
       <div className="flex h-11 items-center gap-3 bg-[#dcdade] px-4">
         {dots && <Dots />}
         {title && <span className="truncate text-[15px] font-bold">{title}</span>}
@@ -70,28 +70,6 @@ export function Cursor({ className }: { className?: string }) {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
-
-export function Bubble({
-  children,
-  side,
-  className,
-}: {
-  children: ReactNode
-  side: 'left' | 'right'
-  className?: string
-}) {
-  return (
-    <p
-      className={cn(
-        'bubble reveal relative max-w-[27em] rounded-[22px] bg-bubble px-5 py-3.5 text-[16px] leading-[1.450] text-white',
-        side === 'left' ? 'bubble-l' : 'bubble-r',
-        className,
-      )}
-    >
-      {children}
-    </p>
   )
 }
 

@@ -1,22 +1,21 @@
 import { useState } from 'react'
+import { Birds } from './components/birds'
 import { Menu } from './components/menu'
 import { Sky } from './components/sky'
+import { useReveal } from './lib/use-reveal'
 import { About } from './components/sections/about'
 import { Brands } from './components/sections/brands'
 import { Contact } from './components/sections/contact'
 import { Hero } from './components/sections/hero'
 import { Kiehls } from './components/sections/kiehls'
-import { Services } from './components/sections/services'
 import { Strategy } from './components/sections/strategy'
-import {
-  BeautySection,
-  ContentSection,
-  FashionSection,
-  TravelSection,
-} from './components/sections/video-showcase'
+import { Toolkit } from './components/sections/toolkit'
+import { VideoWorld } from './components/sections/video-world'
+import { Separator } from './components/ui/separator'
 
 export default function App() {
   const [topic, setTopic] = useState('Content Creation')
+  useReveal()
 
   return (
     <>
@@ -27,23 +26,25 @@ export default function App() {
         Skip to content
       </a>
       <Sky />
+      <Birds />
       <Menu />
       <main>
         <Hero />
-        <About />
-        <Services onTopic={setTopic} />
+        <Separator className="mx-4 h-px bg-ink/15 md:mx-10 lg:mx-auto lg:max-w-[1240px]" />
+        <About onTopic={setTopic} />
+        <Separator className="mx-4 h-px bg-ink/15 md:mx-10 lg:mx-auto lg:max-w-[1240px]" />
         <Brands />
+        <Separator className="mx-4 h-px bg-ink/15 md:mx-10 lg:mx-auto lg:max-w-[1240px]" />
         <Kiehls />
-        <ContentSection />
-        <TravelSection />
-        <BeautySection />
-        <FashionSection />
+        <Separator className="mx-4 h-px bg-ink/15 md:mx-10 lg:mx-auto lg:max-w-[1240px]" />
         <Strategy />
+        <Separator className="mx-4 h-px bg-ink/15 md:mx-10 lg:mx-auto lg:max-w-[1240px]" />
+        <VideoWorld />
+        <Separator className="mx-4 h-px bg-ink/15 md:mx-10 lg:mx-auto lg:max-w-[1240px]" />
+        <Toolkit />
+        <Separator className="mx-4 h-px bg-ink/15 md:mx-10 lg:mx-auto lg:max-w-[1240px]" />
         <Contact topic={topic} setTopic={setTopic} />
       </main>
-      <footer className="relative bg-ink/99 px-4 py-6 text-center text-[16px] text-white">
-        Denessa Sun, Kuala Lumpur
-      </footer>
     </>
   )
 }
