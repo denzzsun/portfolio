@@ -48,7 +48,12 @@ export function MarqueeLens({
   const move = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return
     const bounds = box.current!.getBoundingClientRect()
-    place(`${event.clientX - bounds.left}px`, `${event.clientY - bounds.top}px`)
+    // The page is drawn slightly smaller than its layout size.
+    const scale = bounds.width / box.current!.offsetWidth
+    place(
+      `${(event.clientX - bounds.left) / scale}px`,
+      `${(event.clientY - bounds.top) / scale}px`,
+    )
   }
 
   const content = (

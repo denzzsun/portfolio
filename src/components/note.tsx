@@ -19,7 +19,7 @@ export function Row({
           <Plus className="plus size-4.5" />
         </span>
       </summary>
-      <div className="max-w-[62ch] pb-4 text-[16px] leading-relaxed">{children}</div>
+      <div className="max-w-[62ch] pb-4 text-[16px] leading-relaxed md:text-[17px]">{children}</div>
     </details>
   )
 }
@@ -48,7 +48,7 @@ export function Note({
         <h3 className="w-fit border-r-[3px] border-[#d59d1c] bg-[#efd9a0] px-2 py-0.5 text-[20px] font-semibold tracking-[-.02em]">
           {title}
         </h3>
-        <div className="mt-3 text-[16px] leading-relaxed">{children}</div>
+        <div className="mt-3 text-[16px] leading-relaxed md:text-[17px]">{children}</div>
       </div>
     </div>
   )

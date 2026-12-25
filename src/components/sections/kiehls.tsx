@@ -1,5 +1,5 @@
 import { Note, Row } from '@/components/note'
-import { Phone } from '@/components/phone'
+import { Phones } from '@/components/phone'
 import { NumberTicker } from '@/components/ui/number-ticker'
 import { Mark, Sel } from '@/components/window'
 import { clips } from '@/lib/content'
@@ -18,16 +18,14 @@ export function Kiehls() {
           <h2 className="text-center text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none">
             <Mark className="wipe">Kiehl's</Mark>
           </h2>
-          <div className="relative mx-auto mt-12 grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
+          <div className="relative mx-auto max-w-[338px] sm:max-w-[909px]">
             <span
               aria-hidden
-              className="absolute -left-4 -top-9 z-10 -rotate-12 text-[clamp(2.800rem,4.500vw,3.800rem)] leading-none drop-shadow-lg"
+              className="absolute -left-4 -top-6 z-10 -rotate-12 text-[clamp(2.800rem,4.500vw,3.800rem)] leading-none drop-shadow-lg"
             >
               📷
             </span>
-            {clips.kiehls.map((clip, index) => (
-              <Phone key={clip.id} clip={clip} n={index} caption={false} />
-            ))}
+            <Phones list={clips.kiehls} what="Kiehl's videos" caption={false} />
           </div>
           <div className="mx-auto mt-14 grid max-w-[880px] items-start gap-9 md:grid-cols-[.8fr_1fr] md:gap-[6%]">
             <div>

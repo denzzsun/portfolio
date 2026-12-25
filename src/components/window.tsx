@@ -85,7 +85,7 @@ export function Bubble({
   return (
     <p
       className={cn(
-        'bubble reveal relative max-w-[27em] rounded-[22px] bg-bubble px-5 py-3.5 text-[16px] leading-[1.450] text-white',
+        'bubble reveal relative w-fit max-w-[846px] rounded-[22px] bg-bubble px-5 py-3.5 text-[16px] leading-[1.450] text-white md:text-[17px]',
         side === 'left' ? 'bubble-l' : 'bubble-r',
         className,
       )}

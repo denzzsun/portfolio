@@ -102,7 +102,7 @@ export function Hero() {
                       className={cn('aspect-[3/4] w-full object-cover', crop)}
                     />
                   </span>
-                  <span className="mt-1.5 block text-[14px] font-medium leading-tight lg:text-[15px]">
+                  <span className="mt-1.5 block text-[14px] font-medium leading-tight lg:text-[16px]">
                     {name}
                   </span>
                 </Jump>
@@ -113,7 +113,7 @@ export function Hero() {
       </div>
       <ul
         aria-label="Results"
-        className="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4"
+        className="mx-auto mt-16 grid max-w-[620px] gap-4 sm:grid-cols-2 lg:mt-14"
       >
         {proof.map((item, index) => (
           <li key={item.to} className="reveal" style={{ '--n': index } as CSSProperties}>

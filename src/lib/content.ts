@@ -64,18 +64,6 @@ export const proof = [
     after: '+ global brands',
     text: 'Across different niches',
   },
-  {
-    to: 'strategy',
-    count: [0.2, 3.9],
-    after: 'k followers',
-    text: 'Up from 200+ in 4 months, for Kage Media',
-  },
-  {
-    to: 'kiehls',
-    count: [0, 1],
-    after: "M+ views for Kiehl's",
-    text: 'On top performing content',
-  },
 ]
 
 export const dock = [
