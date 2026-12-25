@@ -88,7 +88,7 @@ function Hero() {
               <li key={img}>
                 <Jump to={to} className="group block text-center">
                   <span className="mx-auto block w-[60px] bg-[#dcdcde] p-1 shadow-[0_8px_16px_-8px_#1f3c7080] group-hover:bg-marker lg:w-[70px]"><Photo name={img} alt="" w={w} h={h} sizes="70px" className={cn('aspect-[3/4] w-full object-cover', crop)} /></span>
-                  <span className="mt-1.5 block text-[14px] font-medium leading-tight lg:text-[15px]">{name}</span>
+                  <span className="mt-1.5 block text-[14px] font-medium leading-tight lg:text-[16px]">{name}</span>
                 </Jump>
               </li>
             ))}
@@ -197,7 +197,7 @@ function Note({ title, children, className }: { title: string; children: ReactNo
       <div aria-hidden className="flex items-center gap-1 px-4 pt-4 text-[#b98516] md:px-5"><ChevronLeft className="size-5" /><span className="text-[15px] font-semibold">Notes</span><Share className="ml-auto size-5" /><CircleEllipsis className="ml-3 size-5.5" /></div>
       <div className="px-5 pb-6 pt-3 md:px-6">
         <h3 className="w-fit border-r-[3px] border-[#d59d1c] bg-[#efd9a0] px-2 py-0.5 text-[20px] font-semibold tracking-[-.02em]">{title}</h3>
-        <div className="mt-3 text-[16px] leading-relaxed">{children}</div>
+        <div className="mt-3 text-[16px] leading-relaxed md:text-[17px]">{children}</div>
       </div>
     </div>
   )
@@ -218,7 +218,7 @@ function Kiehls() {
       <div className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
         <div className="mx-auto max-w-[1140px]">
           <h2 className="text-center text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none"><Mark className="wipe">Kiehl's</Mark></h2>
-          <div className="relative mx-auto mt-12 grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
+          <div className="videos relative mx-auto mt-12 grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
             <span aria-hidden className="absolute -left-4 -top-9 z-10 -rotate-12 text-[clamp(2.800rem,4.500vw,3.800rem)] leading-none drop-shadow-lg">📷</span>
             {clips.kiehls.map((c, n) => <Phone key={c.id} clip={c} n={n} caption={false} />)}
           </div>

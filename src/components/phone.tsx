@@ -62,7 +62,7 @@ export function Phones({ list, what }: { list: Clip[]; what: string }) {
   const extra = list.length - 4
   return (
     <div className="mt-12">
-      <div className="mx-auto grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
+      <div className="videos mx-auto grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
         {(all ? list : list.slice(0, 4)).map((c, n) => <Phone key={c.id} clip={c} n={n % 4} />)}
       </div>
       {extra > 0 && (

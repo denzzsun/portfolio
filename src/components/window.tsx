@@ -24,7 +24,7 @@ export function Cursor({ className }: { className?: string }) {
   return <svg aria-hidden viewBox="0 0 24 34" className={cn('cursor pointer-events-none w-9 drop-shadow-md', className)}><path d="M2 2v25l6-5.500 4.300 10 4.700-2-4.300-9.800H21z" fill="#fff" stroke="#10182b" strokeWidth="2" strokeLinejoin="round" /></svg>
 }
 export function Bubble({ children, side, className }: { children: ReactNode; side: 'left' | 'right'; className?: string }) {
-  return <p className={cn('bubble reveal relative max-w-[27em] rounded-[22px] bg-bubble px-5 py-3.5 text-[16px] leading-[1.450] text-white', side === 'left' ? 'bubble-l' : 'bubble-r', className)}>{children}</p>
+  return <p className={cn('bubble reveal relative w-fit max-w-[846px] rounded-[22px] bg-bubble px-5 py-3.5 text-[16px] leading-[1.450] text-white md:text-[17px]', side === 'left' ? 'bubble-l' : 'bubble-r', className)}>{children}</p>
 }
 /** A photo in two sizes; the browser picks the right one for the screen */
 export function Photo({ name, alt, w, h, sizes, className, eager }: { name: string; alt: string; w: number; h: number; sizes: string; className?: string; eager?: boolean }) {

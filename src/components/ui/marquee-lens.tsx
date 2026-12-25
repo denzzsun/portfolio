@@ -22,7 +22,8 @@ export function MarqueeLens({ rows, className, zoom = 1.6, radius = 'clamp(74px,
   const move = (e: PointerEvent) => {
     if (e.pointerType === 'touch') return
     const r = box.current!.getBoundingClientRect()
-    place(`${e.clientX - r.left}px`, `${e.clientY - r.top}px`)
+    const scale = r.width / box.current!.offsetWidth // the page is drawn slightly smaller than its layout size
+    place(`${(e.clientX - r.left) / scale}px`, `${(e.clientY - r.top) / scale}px`)
   }
   const content = <div className="space-y-10 py-20">{rows.map((row, i) => <Row key={i} reverse={i % 2 === 1}>{row}</Row>)}</div>
   return (

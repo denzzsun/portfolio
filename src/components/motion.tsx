@@ -41,7 +41,7 @@ export function Row({ title, children, open }: { title: string; children: ReactN
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 text-[17px] font-semibold hover:text-bubble">
         {title}<span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white"><Plus className="plus size-4.5" /></span>
       </summary>
-      <div className="max-w-[62ch] pb-4 text-[16px] leading-relaxed">{children}</div>
+      <div className="max-w-[62ch] pb-4 text-[16px] leading-relaxed md:text-[17px]">{children}</div>
     </details>
   )
 }
