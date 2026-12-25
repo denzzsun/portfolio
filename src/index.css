@@ -29,6 +29,8 @@
 @media (min-width: 768px) { :root { --size: .88; --size-undo: 1.1364; } }
 header, main, footer { zoom: var(--size); }
 .videos { zoom: var(--size-undo); }
+.slider { scrollbar-width: none; }
+.slider::-webkit-scrollbar { display: none; }
 .videos figcaption { zoom: var(--size); }
 
 .sky { background: radial-gradient(60% 34% at 12% 8%, #f6f3ef 20%, transparent), radial-gradient(56% 30% at 82% 62%, #f3f2f0 10%, transparent), radial-gradient(60% 26% at 25% 96%, #f4f2ef 10%, transparent), linear-gradient(#9fc0ec, #c0d6f3); }

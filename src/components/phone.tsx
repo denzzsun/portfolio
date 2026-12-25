@@ -1,11 +1,11 @@
-import { Volume2, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Clip } from '@/lib/content'
 import { cn, media } from '@/lib/utils'
 import { Mark } from './window'
 
 /** A phone with a short silent loop while it is on screen. Tapping plays the full video with sound. */
-export function Phone({ clip, caption = true, n = 0, className }: { clip: Clip; caption?: boolean; n?: number; className?: string }) {
+export function Phone({ clip, caption = true, n = 0, reveal = true, className }: { clip: Clip; caption?: boolean; n?: number; reveal?: boolean; className?: string }) {
   const frame = useRef<HTMLDivElement>(null)
   const loop = useRef<HTMLVideoElement>(null)
   const full = useRef<HTMLVideoElement>(null)
@@ -28,7 +28,7 @@ export function Phone({ clip, caption = true, n = 0, className }: { clip: Clip; 
   const start = () => { setFailed(false); setOpen(true); dispatchEvent(new CustomEvent('phone-open', { detail: clip.id })) }
   const fit = 'absolute inset-0 size-full object-cover'
   return (
-    <figure className={cn('reveal m-0', className)} style={{ '--n': n } as CSSProperties}>
+    <figure className={cn('m-0', reveal && 'reveal', className)} style={{ '--n': n } as CSSProperties}>
       <div ref={frame} className="phone relative">
         <div className="phone-screen group relative aspect-[9/17.500] overflow-hidden rounded-[22px] bg-[#c9d3e2]">
           <img src={media(`v-${clip.id}.webp`)} alt="" width={507} height={904} loading="lazy" decoding="async" className={fit} />
@@ -56,18 +56,31 @@ export function Phone({ clip, caption = true, n = 0, className }: { clip: Clip; 
   )
 }
 
-/** Four phones side by side; anything beyond that waits behind a button */
-export function Phones({ list, what }: { list: Clip[]; what: string }) {
-  const [all, setAll] = useState(false)
-  const extra = list.length - 4
+const arrow = 'absolute top-[calc(50%-34px)] z-10 grid size-12 cursor-pointer place-items-center rounded-full border-[1.500px] border-ink bg-white text-ink shadow-[0_10px_22px_-10px_#1f3c7099] transition-[background-color,opacity] hover:bg-marker disabled:pointer-events-none disabled:opacity-0'
+
+/** One row of phones: four in view (two on a small screen). The rest slide in with the arrows, a swipe or a trackpad. */
+export function Phones({ list, what, caption }: { list: Clip[]; what: string; caption?: boolean }) {
+  const row = useRef<HTMLDivElement>(null)
+  const [more, setMore] = useState({ left: false, right: list.length > 4 })
+  useEffect(() => {
+    const el = row.current!
+    const check = () => {
+      const left = el.scrollLeft > 8, right = el.scrollLeft + el.clientWidth < el.scrollWidth - 8
+      setMore((m) => (m.left === left && m.right === right ? m : { left, right }))
+    }
+    const ro = new ResizeObserver(check)
+    ro.observe(el)
+    el.addEventListener('scroll', check, { passive: true })
+    return () => { ro.disconnect(); el.removeEventListener('scroll', check) }
+  }, [])
+  const slide = (way: 1 | -1) => row.current!.scrollBy({ left: way * row.current!.clientWidth * 0.9, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   return (
-    <div className="mt-12">
-      <div className="videos mx-auto grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
-        {(all ? list : list.slice(0, 4)).map((c, n) => <Phone key={c.id} clip={c} n={n % 4} />)}
+    <div className="videos reveal relative mx-auto mt-9 max-w-[320px] px-2 sm:max-w-[800px]">
+      <div ref={row} role="group" aria-label={what} className="slider -mx-3 flex snap-x snap-mandatory scroll-px-3 gap-7 overflow-x-auto px-3 pb-6 pt-3 sm:gap-[5%]">
+        {list.map((c) => <Phone key={c.id} clip={c} caption={caption} reveal={false} className="w-[calc((100%-28px)/2)] shrink-0 snap-start sm:w-[21.250%]" />)}
       </div>
-      {extra > 0 && (
-        <p className="mt-10 text-center"><button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="min-h-12 cursor-pointer rounded-full border-[1.500px] border-ink bg-white px-7 text-[17px] font-semibold transition-colors hover:bg-marker">{all ? 'Show fewer' : `Show ${extra} more ${what}`}</button></p>
-      )}
+      <button type="button" aria-label={`Previous ${what}`} disabled={!more.left} onClick={() => slide(-1)} className={cn(arrow, '-left-8 sm:-left-4 lg:-left-16')}><ChevronLeft className="size-6" /></button>
+      <button type="button" aria-label={`More ${what}`} disabled={!more.right} onClick={() => slide(1)} className={cn(arrow, '-right-8 sm:-right-4 lg:-right-16')}><ChevronRight className="size-6" /></button>
     </div>
   )
 }

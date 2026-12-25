@@ -2,7 +2,7 @@ import { Check, ChevronLeft, CircleEllipsis, Copy, Mail, Share } from 'lucide-re
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { Dock } from './components/dock'
 import { CountUp, Row, Words } from './components/motion'
-import { Phone, Phones } from './components/phone'
+import { Phones } from './components/phone'
 import { Sky } from './components/sky'
 import { Button } from './components/ui/button'
 import { MarqueeLens } from './components/ui/marquee-lens'
@@ -218,9 +218,9 @@ function Kiehls() {
       <div className={cn(wrap, 'pb-20 pt-24 md:pt-28')}>
         <div className="mx-auto max-w-[1140px]">
           <h2 className="text-center text-[clamp(3.200rem,8.500vw,6.600rem)] leading-none"><Mark className="wipe">Kiehl's</Mark></h2>
-          <div className="videos relative mx-auto mt-12 grid max-w-[320px] grid-cols-2 gap-x-7 gap-y-9 px-2 sm:max-w-[800px] sm:grid-cols-4 sm:gap-x-[5%]">
-            <span aria-hidden className="absolute -left-4 -top-9 z-10 -rotate-12 text-[clamp(2.800rem,4.500vw,3.800rem)] leading-none drop-shadow-lg">📷</span>
-            {clips.kiehls.map((c, n) => <Phone key={c.id} clip={c} n={n} caption={false} />)}
+          <div className="relative mx-auto max-w-[338px] sm:max-w-[909px]">
+            <span aria-hidden className="absolute -left-4 -top-6 z-10 -rotate-12 text-[clamp(2.800rem,4.500vw,3.800rem)] leading-none drop-shadow-lg">📷</span>
+            <Phones list={clips.kiehls} what="Kiehl's videos" caption={false} />
           </div>
           <div className="mx-auto mt-14 grid max-w-[880px] items-start gap-9 md:grid-cols-[.8fr_1fr] md:gap-[6%]">
             <div>
