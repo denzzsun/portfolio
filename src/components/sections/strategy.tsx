@@ -88,8 +88,7 @@ export function Strategy() {
                   <ul className="list-disc space-y-1.5 pl-6">
                     <li>Brand voice: short, human and a little curious.</li>
                     <li>
-                      Four content pillars: A Master&apos;s Perspective, Student&apos;s Experience,
-                      Myth Busting, and Behind the Blade.
+                      Four content pillars: Infrastructure, Education, Experience and Expertise.
                     </li>
                     <li>Weekly calendar across Instagram, TikTok, YouTube Shorts and X.</li>
                     <li>Filming briefs and interview questions for every reel.</li>
