@@ -24,17 +24,7 @@ function Row({ children, reverse }: { children: ReactNode; reverse?: boolean }) 
  * Rows that scroll sideways under a glass lens. The lens rests on the first row and follows the pointer.
  * It shows a second, enlarged copy of the same rows, running in step with the first.
  */
-export function MarqueeLens({
-  rows,
-  className,
-  zoom = 1.6,
-  radius = 'clamp(74px, 9vw, 118px)',
-}: {
-  rows: ReactNode[]
-  className?: string
-  zoom?: number
-  radius?: string
-}) {
+export function MarqueeLens({ rows }: { rows: ReactNode[] }) {
   const box = useRef<HTMLDivElement>(null)
 
   const place = (x: string, y: string) => {
@@ -48,12 +38,7 @@ export function MarqueeLens({
   const move = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return
     const bounds = box.current!.getBoundingClientRect()
-    // The page is drawn slightly smaller than its layout size.
-    const scale = bounds.width / box.current!.offsetWidth
-    place(
-      `${(event.clientX - bounds.left) / scale}px`,
-      `${(event.clientY - bounds.top) / scale}px`,
-    )
+    place(`${event.clientX - bounds.left}px`, `${event.clientY - bounds.top}px`)
   }
 
   const content = (
@@ -71,8 +56,8 @@ export function MarqueeLens({
       ref={box}
       onPointerMove={move}
       onPointerLeave={rest}
-      className={cn('lens relative overflow-hidden', className)}
-      style={{ '--r': radius, '--zoom': zoom } as CSSProperties}
+      className="lens relative overflow-hidden"
+      style={{ '--r': 'clamp(74px, 9vw, 118px)', '--zoom': 1.6 } as CSSProperties}
     >
       {content}
       <div aria-hidden className="lens-view absolute inset-0 bg-white">

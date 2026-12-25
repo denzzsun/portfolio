@@ -8,8 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-ink text-white hover:bg-[#2b3550]',
-        select: 'bg-[#7dbdfa] text-ink hover:bg-marker',
+        default: 'bg-ink text-white hover:bg-bubble',
         outline: 'border-[1.5px] border-ink bg-white/60 text-ink hover:bg-white',
       },
     },

@@ -15,6 +15,9 @@ if (css) {
   html = html.replace(css[0], () => `<style>${styles}</style>`)
   rmSync(path.join('dist/assets', css[1]))
 }
+// Link previews need the picture's full web address. Set this once the site has one, e.g. https://example.com
+const siteUrl = (process.env.SITE_URL ?? '').replace(/\/$/, '')
+html = html.replace('content="./og.png"', () => `content="${siteUrl}/og.png"`)
 writeFileSync('dist/index.html', html)
 rmSync('dist-ssr', { recursive: true })
 console.log(`prerendered index.html (${(html.length / 1024).toFixed(0)} KB)`)

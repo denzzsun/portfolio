@@ -9,16 +9,9 @@ export type Clip = {
 export const clips = {
   kiehls: [1, 2, 3, 4].map((n): Clip => ({
     id: `kiehls-${n}`,
-    name: `Kiehl's video ${n}`,
+    name: `Kiehl's Reel ${String(n).padStart(2, '0')}`,
+    place: 'ugc · retainer',
   })),
-  content: [
-    { id: 'waig', name: 'Waig by Chipta 11a', place: 'food, malaysia' },
-    { id: 'calpis', name: 'Calpis', place: 'food, malaysia' },
-    { id: 'nike', name: 'Nike via Lazada.MY', place: 'fashion, malaysia' },
-    { id: 'aurous', name: 'Aurous Jewellery', place: 'fashion, hong kong' },
-    { id: 'savan-1', name: 'Savan Baths', place: 'lifestyle, singapore' },
-    { id: 'savan-2', name: 'Savan Baths', place: 'lifestyle, singapore' },
-  ] as Clip[],
   travel: [
     { id: 'danang', name: 'Danang, Vietnam' },
     { id: 'london', name: 'London, UK' },
@@ -34,82 +27,86 @@ export const clips = {
     { id: 'moody', name: 'Moody Lenses', place: 'china' },
     { id: 'chloe', name: 'Chloé', place: 'malaysia' },
     { id: 'shu', name: 'Shu Uemura', place: 'malaysia' },
+    { id: 'savan-1', name: 'Savan Baths', place: 'lifestyle, singapore' },
+    { id: 'savan-2', name: 'Savan Baths', place: 'lifestyle, singapore' },
   ] as Clip[],
   fashion: [
+    { id: 'nike', name: 'Nike via Lazada.MY', place: 'fashion, malaysia' },
+    { id: 'aurous', name: 'Aurous Jewellery', place: 'fashion, hong kong' },
     { id: 'sundays', name: 'Sundays Fit', place: 'malaysia' },
     { id: 'zalora-1', name: 'Zalora', place: 'malaysia' },
     { id: 'lululemon', name: 'Lululemon', place: 'malaysia' },
     { id: 'zalora-2', name: 'Zalora', place: 'malaysia' },
   ] as Clip[],
+  food: [
+    { id: 'waig', name: 'Waig by Chipta 11a', place: 'food, malaysia' },
+    { id: 'calpis', name: 'Calpis', place: 'food, malaysia' },
+  ] as Clip[],
 }
 
 export const nav = [
-  { id: 'home', label: 'home' },
-  { id: 'about', label: 'about me', short: 'about' },
-  { id: 'services', label: 'services' },
-  { id: 'work', label: 'my work', short: 'work' },
-  { id: 'contact', label: 'contact me', short: 'contact' },
+  { id: 'home', label: 'home', short: 'home', emoji: '🏠' },
+  { id: 'about', label: 'about me & services', short: 'about', emoji: '✨' },
+  { id: 'work', label: 'my work', short: 'work', emoji: '💼' },
+  { id: 'contact', label: 'contact me', short: 'contact', emoji: '💌' },
 ]
 
 export const proof = [
   {
-    to: 'content',
+    to: 'about',
+    count: [0, 6],
+    after: ' years',
+    text: 'Across strategy, content & creator campaigns',
+  },
+  {
+    to: 'video-world',
     count: [0, 3],
     after: 'M+ organic views',
-    text: 'No paid ads behind them',
+    text: 'Not a single paid ad behind them',
   },
   {
     to: 'work',
     count: [0, 30],
     after: '+ global brands',
-    text: 'Across different niches',
+    text: 'Across beauty, fashion, travel, food & more',
   },
-]
-
-export const dock = [
-  'finder',
-  'notes',
-  'chrome',
-  'calendar',
-  'messages',
-  'settings',
-  'facetime',
-  'capcut',
-  'claude',
-  'finalcut',
-  'resolve',
 ]
 
 export const services = [
   {
-    icon: '💻',
+    icon: '🧭',
+    kicker: '01 — plan',
     title: 'Social Media Strategy',
+    blurb: 'A sharper plan for what to post, why it matters, and what happens next.',
     to: 'strategy',
     items: [
-      'Content Planning & Calendar',
-      'Moodboarding',
-      'Custom Content Pillars & 30-day Roadmap',
-      'Performance tracking and insights',
+      '30-day roadmap & content pillars',
+      'Hooks, formats & moodboards',
+      'Monthly insights that shape the next move',
     ],
   },
   {
-    icon: '📷',
+    icon: '🎬',
+    kicker: '02 — make',
     title: 'Content Creation',
-    to: 'content',
+    blurb: 'Short-form that looks expensive and still feels like real life.',
+    to: 'video-world',
     items: [
-      'End-to-end short-form video production (UGC)',
-      'Producing high-value visuals',
-      'Carousel Design & Copywriting',
+      'End-to-end short-form video & UGC',
+      'Scroll-stopping hooks, edits & captions',
+      'Carousels and photos with a point of view',
     ],
   },
   {
-    icon: '📱',
+    icon: '🤝',
+    kicker: '03 — match',
     title: 'Influencer Marketing',
+    blurb: 'The right creators, a clear brief, and far fewer headaches.',
     to: 'contact',
     items: [
-      'Influencer sourcing and vetting',
-      'Campaign briefs and creator outreach',
-      'Collaboration management and reporting',
+      'Sourcing & vetting creators who actually fit',
+      'Briefs, outreach & negotiation',
+      'Campaign management and honest reporting',
     ],
   },
 ]
